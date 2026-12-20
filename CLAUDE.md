@@ -56,6 +56,13 @@ cd dotnet && dotnet run --project samples/Corinth.SampleApi
 # The sample also serves its OpenAPI document at /openapi/v1.json and the Scalar UI at /scalar/v1 (CCF-capable operations list application/vnd.ccf; both come from the Corinth.Scalar package in src/Corinth.Scalar, the CCF viewer is mapped in Development only).
 # To read a CCF response in Scalar, send the request with `Accept: application/vnd.ccf` and switch the "CCF decode" toggle (bottom right, off by default) ON before sending: a script (/ccf/scalar-viewer.js) posts the payload to POST /ccf/decode and Scalar shows the decoded JSON (x-ccf-* response headers show size and schema id). OFF shows the raw binary response.
 
+# UN/LOCODE scenario (off by default): ~116,000 locations from SQL Server (localhost, Windows auth; ConnectionStrings:Locations) in one call.
+# First start applies the EF Core migrations and seeds the `location` table from a download (the data is never committed).
+cd dotnet && dotnet run --project samples/Corinth.SampleApi -- --Locations:Enabled=true
+curl -o loc.ccf -H 'Accept: application/vnd.ccf; features=d' http://localhost:5000/locations
+# New migration after changing samples/Corinth.SampleApi/Locations (dotnet-ef is a local tool: `dotnet tool restore` once)
+cd dotnet && dotnet ef migrations add <Name> --project samples/Corinth.SampleApi --output-dir Locations/Migrations --namespace Corinth.SampleApi.Locations.Migrations
+
 # TypeScript: real Chromium (needs `npx playwright-core install chromium` once)
 cd js && npm run test:browser
 # TypeScript client against the real .NET sample API, and the Scalar toggle in real Chromium (needs the .NET SDK and `npx playwright-core install chromium`; builds and starts the sample itself).
