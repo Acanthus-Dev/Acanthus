@@ -85,7 +85,8 @@ jobs:
   js-browser:
     # The decoder, client, IndexedDB cache and the pure-JS SHA-256 fallback in real Chromium, Firefox and WebKit.
     name: js-browser (${{ matrix.browser }})
-    runs-on: ubuntu-latest
+    # Pinned: the pinned playwright-core (1.56.1) cannot install browsers on Ubuntu 26.04, the current ubuntu-latest.
+    runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:
@@ -109,7 +110,8 @@ jobs:
 
   js-e2e:
     # The TypeScript client against the real .NET sample API. Required on pull requests (see the `required` job).
-    runs-on: ubuntu-latest
+    # Pinned: the pinned playwright-core (1.56.1) cannot install browsers on Ubuntu 26.04, the current ubuntu-latest.
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
