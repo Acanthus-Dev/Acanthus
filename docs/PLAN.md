@@ -146,6 +146,8 @@ _Exit check passed (2026-10-20): .NET and TypeScript decoders both pass all 15 v
 
 - [x] Rename to **Corinth** (owner decision, DECISIONS #16, 2026-11-26): NuGet `Corinth.Core`, `Corinth.AspNetCore`, `Corinth.Client`, `Corinth.Scalar` (were `SKM.Ccf.*`); npm `@corinth/client`, `@corinth/typegen` (were `@skm/ccf-*`), CLI `corinth-typegen`; assemblies, namespaces (`Ccf` → `Corinth`), project folders and `Corinth.sln`; repository URL `github.com/Corinth-dev/Corinth` (the owner moved the repository to the `Corinth-dev` GitHub organization); CCF expanded as "Corinthian Columnar Format" in SPEC §1 (wording only, approved by the owner). Type names and runtime names unchanged. All tests, end-to-end tests and `dotnet pack`/`npm pack` re-run after the rename.
 
+- [x] NuGet release workflow (owner request, 2026-12-20): `.github/workflows/release.yml` publishes the four NuGet packages to nuget.org when a version tag is pushed, through Trusted Publishing (no stored API key) and the `nuget` environment. Replaces "the repository publishes nothing" below for NuGet; npm is unchanged. One-time setup and release steps: `docs/VERSIONING.md`.
+
 **Exit:** packages publishable; rollout guide reviewed by the project owner.
 
 ## Future — Mobile (not in current scope)
