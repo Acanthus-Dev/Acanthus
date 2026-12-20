@@ -1,5 +1,6 @@
 using System.Text.Json.Serialization;
 using Corinth.AspNetCore;
+using Corinth.SampleApi.Locations;
 using Corinth.Scalar;
 using Scalar.AspNetCore;
 
@@ -26,6 +27,12 @@ public static class SampleApp
         builder.Services.AddOpenApi(OpenApiSupport.Configure);
 
         configure?.Invoke(builder);
+        var locations = LocationsFeature.IsEnabled(builder.Configuration);
+        if (locations)
+        {
+            builder.AddLocations();
+        }
+
         var app = builder.Build();
 
         // Registering schemas at startup lets the schema endpoint serve them before the first request
@@ -39,6 +46,11 @@ public static class SampleApp
         }
 
         app.MapControllers();
+        if (locations)
+        {
+            app.MapLocations();                 // GET /locations from SQL Server (Locations:Enabled=true)
+        }
+
         app.MapCcfSchemas().WithTags("CCF").WithSummary("The canonical schema JSON for a schema id (cached forever).")
             .Produces<string>(StatusCodes.Status200OK, "application/json").Produces(StatusCodes.Status404NotFound);
 
