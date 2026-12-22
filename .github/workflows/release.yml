@@ -1,0 +1,92 @@
+name: Release
+
+# Publishes the NuGet packages to nuget.org when a version tag is pushed (docs/VERSIONING.md, "Releasing to nuget.org").
+# Uses nuget.org Trusted Publishing: no API key is stored. Keep this file name and the environment name `nuget` in step
+# with the policy on nuget.org. The npm packages are not published here.
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+env:
+  # Deterministic builds with Source Link paths (see dotnet/src/Directory.Build.props).
+  ContinuousIntegrationBuild: "true"
+
+jobs:
+  pack:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash
+        working-directory: dotnet
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # the history is needed to check that the tag is on main
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      # v0.1.0 or v0.1.0-preview.1, where 0.1.0 is VersionPrefix in dotnet/src/Directory.Build.props.
+      - name: Check the tag
+        run: |
+          if [[ ! "$GITHUB_REF_NAME" =~ ^v([0-9]+\.[0-9]+\.[0-9]+)(-[0-9A-Za-z]+([.-][0-9A-Za-z]+)*)?$ ]]; then
+            echo "::error::Tag $GITHUB_REF_NAME is not a version tag such as v0.1.0 or v0.1.0-preview.1."; exit 1
+          fi
+          tag_prefix="${BASH_REMATCH[1]}"
+          project_prefix="$(dotnet msbuild src/Corinth.Core -getProperty:VersionPrefix)"
+          if [[ "$tag_prefix" != "$project_prefix" ]]; then
+            echo "::error::Tag version $tag_prefix does not match VersionPrefix $project_prefix."; exit 1
+          fi
+          if ! git merge-base --is-ancestor HEAD origin/main; then
+            echo "::error::The tagged commit is not on main."; exit 1
+          fi
+          echo "VERSION=${GITHUB_REF_NAME#v}" >> "$GITHUB_ENV"
+      - name: Build
+        run: dotnet build -c Release -p:Version="$VERSION"
+      - name: Test
+        run: dotnet test -c Release --no-build
+      - name: Pack
+        run: |
+          for id in Corinth.Core Corinth.AspNetCore Corinth.Client Corinth.Scalar; do
+            dotnet pack "src/$id" -c Release --no-build -p:Version="$VERSION" -o artifacts
+            test -f "artifacts/$id.$VERSION.nupkg"
+            test -f "artifacts/$id.$VERSION.snupkg"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nuget-packages
+          path: dotnet/artifacts/*nupkg
+          if-no-files-found: error
+
+  publish:
+    needs: pack
+    runs-on: ubuntu-latest
+    # Required reviewers on this environment make the job wait for approval.
+    environment: nuget
+    permissions:
+      id-token: write # exchanged for a short-lived nuget.org API key
+    steps:
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - uses: actions/download-artifact@v4
+        with:
+          name: nuget-packages
+          path: artifacts
+      - name: Log in to nuget.org
+        id: login
+        uses: NuGet/login@8d196754b4036150537f80ac539e15c2f1028841 # v1.2.0
+        with:
+          user: ${{ vars.NUGET_USER }} # nuget.org profile name, not an email address
+      # Pushes each .snupkg next to its .nupkg too. --skip-duplicate lets a partly failed release be re-run.
+      - name: Push
+        env:
+          NUGET_API_KEY: ${{ steps.login.outputs.NUGET_API_KEY }}
+        run: dotnet nuget push "artifacts/*.nupkg" --source https://api.nuget.org/v3/index.json --api-key "$NUGET_API_KEY" --skip-duplicate

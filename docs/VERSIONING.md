@@ -17,3 +17,21 @@ All packages follow **SemVer 2.0**, and `Corinth.Core`, `Corinth.AspNetCore`, `C
 - A package supports every format feature it lists in its README; a reader never needs to be newer than the server unless the server uses a feature the client advertised, which the client controls.
 - Supported runtimes: .NET 10 (`net10.0`; net8.0 was dropped before the first release because it reaches end of support in November 2026); Node 20+ and current browsers. Dropping a runtime is a minor release in `0.x` and a major release afterwards.
 - `@corinth/typegen` depends on the exact same `@corinth/client` version.
+
+## Releasing to nuget.org
+
+`.github/workflows/release.yml` publishes the four NuGet packages when a version tag is pushed. The npm packages are not published by it.
+
+One-time setup:
+
+1. On nuget.org, under **Trusted Publishing**, add a policy: repository owner `Corinth-dev`, repository `Corinth`, workflow file `release.yml`, environment `nuget`.
+2. In the GitHub repository settings, create the environment `nuget` **with required reviewers** before pushing the first tag. GitHub creates a missing environment by itself, without reviewers.
+3. Add the repository variable `NUGET_USER` with the nuget.org profile name (not an email address).
+
+Each release:
+
+1. Set `VersionPrefix` in `dotnet/src/Directory.Build.props` (and the version of the npm packages, which share the number) and merge to `main`.
+2. Tag that commit and push the tag: `git tag v0.1.0 && git push origin v0.1.0`. A pre-release adds a suffix, such as `v0.1.0-preview.1`; the part before it must still equal `VersionPrefix`.
+3. The workflow checks the tag, builds, tests and packs. Approve the `publish` job to push to nuget.org.
+
+A published version cannot be replaced, only unlisted; fix a bad release with a new version.
