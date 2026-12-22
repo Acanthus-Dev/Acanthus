@@ -24,7 +24,7 @@ All packages follow **SemVer 2.0**, and `Acanthus.Core`, `Acanthus.AspNetCore`, 
 
 One-time setup:
 
-1. On nuget.org, under **Trusted Publishing**, add a policy: repository owner `Corinth-dev`, repository `Corinth`, workflow file `release.yml`, environment `nuget`.
+1. On nuget.org, under **Trusted Publishing**, add a policy: repository owner `Acanthus-Dev`, repository `Acanthus`, workflow file `release.yml`, environment `nuget`.
 2. In the GitHub repository settings, create the environment `nuget` **with required reviewers** before pushing the first tag. GitHub creates a missing environment by itself, without reviewers.
 3. Add the repository variable `NUGET_USER` with the nuget.org profile name (not an email address).
 

@@ -30,10 +30,10 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Corinth-dev/Corinth.git",
+    "url": "git+https://github.com/Acanthus-Dev/Acanthus.git",
     "directory": "js/packages/client"
   },
-  "homepage": "https://github.com/Corinth-dev/Corinth#readme",
+  "homepage": "https://github.com/Acanthus-Dev/Acanthus#readme",
   "keywords": [
     "ccf",
     "acanthus",
