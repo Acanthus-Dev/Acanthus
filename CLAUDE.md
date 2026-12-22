@@ -1,6 +1,6 @@
-# Corinth — CCF, the Corinthian Columnar Format
+# Acanthus — CCF, the Corinthian Columnar Format
 
-You are building Corinth (packages `Corinth.*` on NuGet, `@corinth/*` on npm), which implements CCF: a compact binary response format for ASP.NET Core APIs, with a .NET server library, a .NET client and a TypeScript client. JSON stays the default; clients opt in with `Accept: application/vnd.ccf; features=d`.
+You are building Acanthus (packages `Acanthus.*` on NuGet, `@acanthus/*` on npm), which implements CCF: a compact binary response format for ASP.NET Core APIs, with a .NET server library, a .NET client and a TypeScript client. JSON stays the default; clients opt in with `Accept: application/vnd.ccf; features=d`.
 
 ## Read first, in this order
 
@@ -27,7 +27,7 @@ You are building Corinth (packages `Corinth.*` on NuGet, `@corinth/*` on npm), w
 
 .NET
 - Target `net10.0` (net8.0 was dropped in phase 5: end of support in November 2026), C# latest, `<Nullable>enable</Nullable>`, `<TreatWarningsAsErrors>true</TreatWarningsAsErrors>`.
-- `Corinth.Core` depends on the BCL only. No third-party runtime dependencies in any package without asking.
+- `Acanthus.Core` depends on the BCL only. No third-party runtime dependencies in any package without asking.
 - Tests: xUnit. Benchmarks: BenchmarkDotNet. Fuzzing: SharpFuzz or a mutation test.
 - Hot paths (encoder, decoder): `Span<byte>`, `ReadOnlySpan<byte>`, `IBufferWriter<byte>`, `ArrayPool<byte>`; no LINQ, no boxing, no reflection per value (compile accessors once per type).
 - Every decode failure is `CcfFormatException` with a `CcfErrorCode` from SPEC §11; nothing else may escape the decoder. Encode failures are `CcfEncodeException`.
@@ -43,8 +43,8 @@ TypeScript
 ```bash
 # .NET
 cd dotnet && dotnet build && dotnet test
-dotnet run -c Release --project benchmarks/Corinth.Benchmarks -- --filter "*"   # BenchmarkDotNet (about 15 min)
-cd dotnet && dotnet run -c Release --project benchmarks/Corinth.Benchmarks -- export   # datasets + size table into bench-data/
+dotnet run -c Release --project benchmarks/Acanthus.Benchmarks -- --filter "*"   # BenchmarkDotNet (about 15 min)
+cd dotnet && dotnet run -c Release --project benchmarks/Acanthus.Benchmarks -- export   # datasets + size table into bench-data/
 cd js && npm run build && npm run bench && npm run bench:browser   # JS decode benchmarks (Node, Chromium)
 
 # TypeScript
@@ -52,16 +52,16 @@ cd js && npm install && npm test
 npm run build
 
 # Run the sample API (JSON by default; try `curl -H 'Accept: application/vnd.ccf; features=d' http://localhost:5000/products`)
-cd dotnet && dotnet run --project samples/Corinth.SampleApi
-# The sample also serves its OpenAPI document at /openapi/v1.json and the Scalar UI at /scalar/v1 (CCF-capable operations list application/vnd.ccf; both come from the Corinth.Scalar package in src/Corinth.Scalar, the CCF viewer is mapped in Development only).
+cd dotnet && dotnet run --project samples/Acanthus.SampleApi
+# The sample also serves its OpenAPI document at /openapi/v1.json and the Scalar UI at /scalar/v1 (CCF-capable operations list application/vnd.ccf; both come from the Acanthus.Scalar package in src/Acanthus.Scalar, the CCF viewer is mapped in Development only).
 # To read a CCF response in Scalar, send the request with `Accept: application/vnd.ccf` and switch the "CCF decode" toggle (bottom right, off by default) ON before sending: a script (/ccf/scalar-viewer.js) posts the payload to POST /ccf/decode and Scalar shows the decoded JSON (x-ccf-* response headers show size and schema id). OFF shows the raw binary response.
 
 # UN/LOCODE scenario (off by default): ~116,000 locations from SQL Server (localhost, Windows auth; ConnectionStrings:Locations) in one call.
 # First start applies the EF Core migrations and seeds the `location` table from a download (the data is never committed).
-cd dotnet && dotnet run --project samples/Corinth.SampleApi -- --Locations:Enabled=true
+cd dotnet && dotnet run --project samples/Acanthus.SampleApi -- --Locations:Enabled=true
 curl -o loc.ccf -H 'Accept: application/vnd.ccf; features=d' http://localhost:5000/locations
-# New migration after changing samples/Corinth.SampleApi/Locations (dotnet-ef is a local tool: `dotnet tool restore` once)
-cd dotnet && dotnet ef migrations add <Name> --project samples/Corinth.SampleApi --output-dir Locations/Migrations --namespace Corinth.SampleApi.Locations.Migrations
+# New migration after changing samples/Acanthus.SampleApi/Locations (dotnet-ef is a local tool: `dotnet tool restore` once)
+cd dotnet && dotnet ef migrations add <Name> --project samples/Acanthus.SampleApi --output-dir Locations/Migrations --namespace Acanthus.SampleApi.Locations.Migrations
 
 # TypeScript: real Chromium (needs `npx playwright-core install chromium` once)
 cd js && npm run test:browser

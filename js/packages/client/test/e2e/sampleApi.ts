@@ -18,7 +18,7 @@ export interface RunningSample {
 export async function startSample(): Promise<RunningSample> {
   const dll =
     process.env["CCF_SAMPLE_DLL"] ??
-    ["Release", "Debug"].map((c) => resolve(dotnetDir, `samples/Corinth.SampleApi/bin/${c}/net10.0/Corinth.SampleApi.dll`)).find(existsSync) ??
+    ["Release", "Debug"].map((c) => resolve(dotnetDir, `samples/Acanthus.SampleApi/bin/${c}/net10.0/Acanthus.SampleApi.dll`)).find(existsSync) ??
     build();
 
   const child: ChildProcess = spawn("dotnet", [dll], {
@@ -55,6 +55,6 @@ export async function startSample(): Promise<RunningSample> {
 }
 
 function build(): string {
-  execFileSync("dotnet", ["build", "-c", "Release", "samples/Corinth.SampleApi", "-f", "net10.0"], { cwd: dotnetDir, stdio: "inherit" });
-  return resolve(dotnetDir, "samples/Corinth.SampleApi/bin/Release/net10.0/Corinth.SampleApi.dll");
+  execFileSync("dotnet", ["build", "-c", "Release", "samples/Acanthus.SampleApi", "-f", "net10.0"], { cwd: dotnetDir, stdio: "inherit" });
+  return resolve(dotnetDir, "samples/Acanthus.SampleApi/bin/Release/net10.0/Acanthus.SampleApi.dll");
 }

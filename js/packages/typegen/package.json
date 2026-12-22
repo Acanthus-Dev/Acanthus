@@ -1,11 +1,11 @@
 {
-  "name": "@corinth/typegen",
+  "name": "@acanthus/typegen",
   "version": "0.1.0",
-  "description": "Corinth: generates TypeScript interfaces from CCF (Corinthian Columnar Format) schemas",
+  "description": "Acanthus: generates TypeScript interfaces from CCF (Corinthian Columnar Format) schemas",
   "type": "module",
   "license": "MIT",
   "bin": {
-    "corinth-typegen": "./dist/cli.js"
+    "acanthus-typegen": "./dist/cli.js"
   },
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -23,13 +23,13 @@
     "node": ">=20"
   },
   "dependencies": {
-    "@corinth/client": "0.1.0"
+    "@acanthus/client": "0.1.0"
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.test.json --noEmit",
     "test": "tsc -p tsconfig.test.json --noEmit && vitest run",
-    "test:conformance": "echo 'corinth-typegen: no conformance tests'"
+    "test:conformance": "echo 'acanthus-typegen: no conformance tests'"
   },
   "repository": {
     "type": "git",
@@ -39,7 +39,7 @@
   "homepage": "https://github.com/Corinth-dev/Corinth#readme",
   "keywords": [
     "ccf",
-    "corinth",
+    "acanthus",
     "corinthian-columnar-format",
     "columnar",
     "binary",

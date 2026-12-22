@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <PackageId>Acanthus.Core</PackageId>
+    <RootNamespace>Acanthus</RootNamespace>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <Description>Acanthus. CCF (Corinthian Columnar Format): schema, encoder and decoder for a compact binary, column-oriented response format. No dependencies beyond the .NET base class library.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Acanthus.Core.Tests" />
+    <InternalsVisibleTo Include="Acanthus.Benchmarks" />
+  </ItemGroup>
+</Project>

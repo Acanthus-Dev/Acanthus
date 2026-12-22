@@ -1,7 +1,7 @@
 {
-  "name": "@corinth/client",
+  "name": "@acanthus/client",
   "version": "0.1.0",
-  "description": "Corinth: CCF (Corinthian Columnar Format) client for browsers and Node 20+",
+  "description": "Acanthus: CCF (Corinthian Columnar Format) client for browsers and Node 20+",
   "type": "module",
   "license": "MIT",
   "sideEffects": false,
@@ -36,7 +36,7 @@
   "homepage": "https://github.com/Corinth-dev/Corinth#readme",
   "keywords": [
     "ccf",
-    "corinth",
+    "acanthus",
     "corinthian-columnar-format",
     "columnar",
     "binary",

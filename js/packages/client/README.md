@@ -1,15 +1,15 @@
-# @corinth/client
+# @acanthus/client
 
 CCF (Corinthian Columnar Format) client for browsers and Node 20+. Zero runtime dependencies, ES modules, strict TypeScript.
 
 ```ts
-import { createCcfClient, IndexedDbSchemaCache } from "@corinth/client";
+import { createCcfClient, IndexedDbSchemaCache } from "@acanthus/client";
 
 const ccf = createCcfClient({ baseUrl: "https://api.example.com", schemaCache: new IndexedDbSchemaCache() });
 const products = await ccf.get<Product[]>("/products"); // CCF when the server offers it, JSON otherwise
 ```
 
-Create the client once and reuse it: the schema cache and the single-flight schema fetch live inside it. Generate the `Product` type with `corinth-typegen` (`@corinth/typegen`).
+Create the client once and reuse it: the schema cache and the single-flight schema fetch live inside it. Generate the `Product` type with `acanthus-typegen` (`@acanthus/typegen`).
 
 ## Behaviour you should know
 

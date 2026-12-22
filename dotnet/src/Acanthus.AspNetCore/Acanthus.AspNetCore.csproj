@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <PackageId>Acanthus.AspNetCore</PackageId>
+    <RootNamespace>Acanthus.AspNetCore</RootNamespace>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <Description>Acanthus. ASP.NET Core integration for CCF (Corinthian Columnar Format): output formatter, content negotiation, schema endpoint and metrics. JSON stays the default; clients opt in with Accept: application/vnd.ccf.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <ProjectReference Include="..\Acanthus.Core\Acanthus.Core.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Acanthus.AspNetCore.Tests" />
+  </ItemGroup>
+</Project>

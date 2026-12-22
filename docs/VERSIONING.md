@@ -10,13 +10,13 @@
 
 ## Packages
 
-All packages follow **SemVer 2.0**, and `Corinth.Core`, `Corinth.AspNetCore`, `Corinth.Client`, `Corinth.Scalar` (NuGet) and `@corinth/client`, `@corinth/typegen` (npm) are released together with one version number.
+All packages follow **SemVer 2.0**, and `Acanthus.Core`, `Acanthus.AspNetCore`, `Acanthus.Client`, `Acanthus.Scalar` (NuGet) and `@acanthus/client`, `@acanthus/typegen` (npm) are released together with one version number.
 
 - `0.x`: the public API may still change in minor releases; each release notes the changes. Wire compatibility is not affected: any `0.x` reader and writer interoperate on format version 1, feature `d`.
 - From `1.0.0`: breaking changes to the public API only in a major release; new features and options in minor releases; fixes in patch releases. `EnablePackageValidation` (NuGet) guards against accidental breaks once a baseline version exists.
 - A package supports every format feature it lists in its README; a reader never needs to be newer than the server unless the server uses a feature the client advertised, which the client controls.
 - Supported runtimes: .NET 10 (`net10.0`; net8.0 was dropped before the first release because it reaches end of support in November 2026); Node 20+ and current browsers. Dropping a runtime is a minor release in `0.x` and a major release afterwards.
-- `@corinth/typegen` depends on the exact same `@corinth/client` version.
+- `@acanthus/typegen` depends on the exact same `@acanthus/client` version.
 
 ## Releasing to nuget.org
 
