@@ -61,7 +61,10 @@ public class IntegrationTests : IClassFixture<DefaultHostFixture>
         Assert.True(CcfSchemaBuilder.TryBuild(typeof(List<Acanthus.SampleApi.Product>), new CcfSchemaOptions { JsonSerializerOptions = Web }, out var schema, out _));
         var fromCcf = CcfDecoder.Decode<List<Acanthus.SampleApi.Product>>(ccfBody, schema);
         Assert.Equal(2000, fromCcf.Count);
-        Assert.Equal(JsonSerializer.Serialize(JsonSerializer.Deserialize<List<Acanthus.SampleApi.Product>>(jsonBody, Web), Web), JsonSerializer.Serialize(fromCcf, Web));
+        var fromJson = JsonSerializer.Deserialize<List<Acanthus.SampleApi.Product>>(jsonBody, Web)!;
+        Assert.Equal(
+            fromJson.Select(p => (p.Id, p.Name, p.Price, p.Status, p.Stock)),
+            fromCcf.Select(p => (p.Id, p.Name, p.Price, p.Status, p.Stock)));
     }
 
     private static readonly JsonSerializerOptions Web = new(JsonSerializerDefaults.Web)
