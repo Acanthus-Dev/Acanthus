@@ -4,7 +4,7 @@ import { defineConfig } from "vitest/config";
 export default defineConfig({
   resolve: {
     // Test against the client's sources so `npm test` does not depend on a prior build.
-    alias: { "@acanthus/client": fileURLToPath(new URL("../client/src/index.ts", import.meta.url)) },
+    alias: { "@acanthus/ccf-client": fileURLToPath(new URL("../client/src/index.ts", import.meta.url)) },
   },
   test: { include: ["test/**/*.test.ts"] },
 });

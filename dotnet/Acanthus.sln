@@ -5,31 +5,31 @@ VisualStudioVersion = 17.0.31903.59
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "benchmarks", "benchmarks", "{66320409-64EC-F7C5-3DEF-65E7510DAAD1}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Acanthus.Benchmarks", "benchmarks\Acanthus.Benchmarks\Acanthus.Benchmarks.csproj", "{082DB9D8-8660-4E05-BCD9-75C8084C9924}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Acanthus.Ccf.Benchmarks", "benchmarks\Acanthus.Ccf.Benchmarks\Acanthus.Ccf.Benchmarks.csproj", "{082DB9D8-8660-4E05-BCD9-75C8084C9924}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{827E0CD3-B72D-47B6-A68D-7590B98EB39B}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Acanthus.Core", "src\Acanthus.Core\Acanthus.Core.csproj", "{2465990E-4A98-4155-9547-7EF36139DD80}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Acanthus.Ccf.Core", "src\Acanthus.Ccf.Core\Acanthus.Ccf.Core.csproj", "{2465990E-4A98-4155-9547-7EF36139DD80}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "samples", "samples", "{5D20AA90-6969-D8BD-9DCD-8634F4692FDA}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Acanthus.SampleApi", "samples\Acanthus.SampleApi\Acanthus.SampleApi.csproj", "{B9E66068-13A5-40CB-8DFB-ABB7B7F88A17}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Acanthus.Ccf.SampleApi", "samples\Acanthus.Ccf.SampleApi\Acanthus.Ccf.SampleApi.csproj", "{B9E66068-13A5-40CB-8DFB-ABB7B7F88A17}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Acanthus.AspNetCore", "src\Acanthus.AspNetCore\Acanthus.AspNetCore.csproj", "{059CAFA9-D1A5-4832-863B-55911E02CE65}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Acanthus.Ccf.AspNetCore", "src\Acanthus.Ccf.AspNetCore\Acanthus.Ccf.AspNetCore.csproj", "{059CAFA9-D1A5-4832-863B-55911E02CE65}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Acanthus.Client", "src\Acanthus.Client\Acanthus.Client.csproj", "{4DE3B9B2-2DE8-407F-B793-C89121FEE943}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Acanthus.Ccf.Client", "src\Acanthus.Ccf.Client\Acanthus.Ccf.Client.csproj", "{4DE3B9B2-2DE8-407F-B793-C89121FEE943}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{0AB3BF05-4346-4AA6-1389-037BE0695223}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Acanthus.AspNetCore.Tests", "tests\Acanthus.AspNetCore.Tests\Acanthus.AspNetCore.Tests.csproj", "{37E3887A-9940-4D62-A0C9-D76FE0A9F77D}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Acanthus.Ccf.AspNetCore.Tests", "tests\Acanthus.Ccf.AspNetCore.Tests\Acanthus.Ccf.AspNetCore.Tests.csproj", "{37E3887A-9940-4D62-A0C9-D76FE0A9F77D}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Acanthus.Client.Tests", "tests\Acanthus.Client.Tests\Acanthus.Client.Tests.csproj", "{C9C01F17-51FD-4151-A81F-67256C92D517}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Acanthus.Ccf.Client.Tests", "tests\Acanthus.Ccf.Client.Tests\Acanthus.Ccf.Client.Tests.csproj", "{C9C01F17-51FD-4151-A81F-67256C92D517}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Acanthus.Core.Tests", "tests\Acanthus.Core.Tests\Acanthus.Core.Tests.csproj", "{7C1A42A9-2773-45D7-90B3-7C88B31BA8DE}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Acanthus.Ccf.Core.Tests", "tests\Acanthus.Ccf.Core.Tests\Acanthus.Ccf.Core.Tests.csproj", "{7C1A42A9-2773-45D7-90B3-7C88B31BA8DE}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Acanthus.Scalar", "src\Acanthus.Scalar\Acanthus.Scalar.csproj", "{6437F360-5B37-4494-8092-AA2126821DE9}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Acanthus.Ccf.Scalar", "src\Acanthus.Ccf.Scalar\Acanthus.Ccf.Scalar.csproj", "{6437F360-5B37-4494-8092-AA2126821DE9}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Acanthus.SampleClient", "samples\Acanthus.SampleClient\Acanthus.SampleClient.csproj", "{A1AB89D1-EB79-4BB8-ADEF-47BDBA7F0BBF}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Acanthus.Ccf.SampleClient", "samples\Acanthus.Ccf.SampleClient\Acanthus.Ccf.SampleClient.csproj", "{A1AB89D1-EB79-4BB8-ADEF-47BDBA7F0BBF}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

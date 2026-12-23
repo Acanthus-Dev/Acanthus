@@ -29,14 +29,14 @@ jobs:
         run: dotnet test -c Release --no-build
       # Every benchmarked format must round-trip the benchmark data (no timing here).
       - name: Benchmark round-trip check
-        run: dotnet run -c Release --no-build --project benchmarks/Acanthus.Benchmarks -- matrix-sizes
+        run: dotnet run -c Release --no-build --project benchmarks/Acanthus.Ccf.Benchmarks -- matrix-sizes
       # The four NuGet packages must pack cleanly (metadata, README, XML docs, package validation).
       - name: Pack
         run: |
-          dotnet pack src/Acanthus.Core -c Release --no-build -o artifacts
-          dotnet pack src/Acanthus.AspNetCore -c Release --no-build -o artifacts
-          dotnet pack src/Acanthus.Client -c Release --no-build -o artifacts
-          dotnet pack src/Acanthus.Scalar -c Release --no-build -o artifacts
+          dotnet pack src/Acanthus.Ccf.Core -c Release --no-build -o artifacts
+          dotnet pack src/Acanthus.Ccf.AspNetCore -c Release --no-build -o artifacts
+          dotnet pack src/Acanthus.Ccf.Client -c Release --no-build -o artifacts
+          dotnet pack src/Acanthus.Ccf.Scalar -c Release --no-build -o artifacts
       - uses: actions/upload-artifact@v4
         with:
           name: nuget-packages
@@ -125,7 +125,7 @@ jobs:
           node-version: 22
           cache: npm
           cache-dependency-path: js/package-lock.json
-      - run: dotnet build -c Release samples/Acanthus.SampleApi -f net10.0
+      - run: dotnet build -c Release samples/Acanthus.Ccf.SampleApi -f net10.0
         working-directory: dotnet
       - run: npm ci
         working-directory: js

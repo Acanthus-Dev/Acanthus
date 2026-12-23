@@ -24,7 +24,7 @@ An application on net8.0 that references a newer System.Text.Json package can us
 
 ### What was tested
 
-With that one line changed, 370 of the 371 `Acanthus.Core` tests pass on runtime 8.0.34, including every golden vector in both directions. The one failure is the test for that attribute. The Client and AspNetCore tests were not run on net8.0.
+With that one line changed, 370 of the 371 `Acanthus.Ccf.Core` tests pass on runtime 8.0.34, including every golden vector in both directions. The one failure is the test for that attribute. The Client and AspNetCore tests were not run on net8.0.
 
 ### Performance
 

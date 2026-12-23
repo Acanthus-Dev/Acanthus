@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <PackageId>Acanthus.Ccf.AspNetCore</PackageId>
+    <RootNamespace>Acanthus.Ccf.AspNetCore</RootNamespace>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <Description>Makes large JSON list responses from ASP.NET Core smaller, without changing your API. Clients that send Accept: application/vnd.ccf get CCF (Corinthian Columnar Format), a compact binary format with no repeated property names; every other client keeps getting JSON. Includes the output formatter, minimal API results, the schema endpoint, metrics and automatic JSON fallback.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <ProjectReference Include="..\Acanthus.Ccf.Core\Acanthus.Ccf.Core.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Acanthus.Ccf.AspNetCore.Tests" />
+  </ItemGroup>
+</Project>

@@ -5,7 +5,7 @@ CCF is an optimisation, never a dependency. JSON remains the default; a client g
 ## 1. Before you start
 
 - Measure first. CCF pays off on tables whose columns repeat, are numeric or are small (`docs/BENCHMARKS.md`: dictionary-mode decode 1.9x–5.8x faster than System.Text.Json source-gen in .NET across the four 500 and 5,000-row sets, and 11%–13% of the raw JSON size on repetitive data). It does **not** help payloads dominated by long, mostly unique strings (`docs/BENCHMARKS.md`, "When not to use CCF"): compress CCF responses there, or keep those endpoints on JSON.
-- Packages (MIT license): NuGet `Acanthus.AspNetCore` on the server (it brings `Acanthus.Core`), `Acanthus.Client` for .NET callers, npm `@acanthus/client` for browsers and Node 20+ (and `@acanthus/typegen` for generated types). All of them are previews; the NuGet packages need `--prerelease` when you add them. Namespaces match the package names (`using Acanthus.AspNetCore;`; the core types are in `Acanthus`). Everything targets `net10.0`.
+- Packages (MIT license): NuGet `Acanthus.Ccf.AspNetCore` on the server (it brings `Acanthus.Ccf.Core`), `Acanthus.Ccf.Client` for .NET callers, npm `@acanthus/ccf-client` for browsers and Node 20+ (and `@acanthus/ccf-typegen` for generated types). All of them are previews; the NuGet packages need `--prerelease` when you add them. Namespaces match the package names (`using Acanthus.Ccf.AspNetCore;`; the core types are in `Acanthus.Ccf`). Until 0.1.0-preview.2 the packages were called `Acanthus.Core`, `Acanthus.AspNetCore`, `Acanthus.Client`, `Acanthus.Scalar`, `@acanthus/client` and `@acanthus/typegen`; `CHANGELOG.md` has the steps to move. Everything targets `net10.0`.
 
 ## 2. Enable it
 
@@ -90,12 +90,12 @@ In code, `Limits` is an init-only object: `o.Limits = new CcfLimits { MaxRows = 
 ## 8. Clients
 
 - **.NET:** `await http.GetFromCcfAsync<List<Product>>("/products")`, or keep a `CcfClient` (see its README). Failures of CCF itself (corrupt payload, schema unavailable) are retried once as JSON for GET/HEAD and requests you mark idempotent.
-- **Browser / Node:** `createCcfClient({ baseUrl })`, with `IndexedDbSchemaCache` to persist schemas across page loads. `acanthus-typegen` generates TypeScript types from a schema. int64 values beyond 2^53 throw `RangeError` unless you ask for `int64: "bigint"`.
+- **Browser / Node:** `createCcfClient({ baseUrl })`, with `IndexedDbSchemaCache` to persist schemas across page loads. `acanthus-ccf-typegen` generates TypeScript types from a schema. int64 values beyond 2^53 throw `RangeError` unless you ask for `int64: "bigint"`.
 - Anything else keeps getting JSON.
 
 ## 9. Seeing CCF in OpenAPI and Scalar (optional, development)
 
-`Acanthus.Scalar` makes CCF visible in your OpenAPI document and in the Scalar API reference:
+`Acanthus.Ccf.Scalar` makes CCF visible in your OpenAPI document and in the Scalar API reference:
 
 ```csharp
 builder.Services.AddOpenApi(o => o.AddCcf());

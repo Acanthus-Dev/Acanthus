@@ -41,7 +41,7 @@ A shared VM is noisy, so read the ratios and not small differences. The runs wer
 .NET 10 SDK, from the `dotnet/` folder. The timed runs take about 50 minutes here.
 
 ```bash
-B="dotnet run -c Release --project benchmarks/Acanthus.Benchmarks --"
+B="dotnet run -c Release --project benchmarks/Acanthus.Ccf.Benchmarks --"
 $B matrix-sizes                                          # sizes and round-trip checks, a few seconds
 $B --filter "*Matrix*"                                   # five formats, four shapes, four row counts
 $B matrix-report                                         # print the time tables below

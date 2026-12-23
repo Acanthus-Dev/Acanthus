@@ -21,12 +21,12 @@ body:
       label: Package
       multiple: true
       options:
-        - Acanthus.Core
-        - Acanthus.AspNetCore
-        - Acanthus.Client
-        - Acanthus.Scalar
-        - "@acanthus/client"
-        - "@acanthus/typegen"
+        - Acanthus.Ccf.Core
+        - Acanthus.Ccf.AspNetCore
+        - Acanthus.Ccf.Client
+        - Acanthus.Ccf.Scalar
+        - "@acanthus/ccf-client"
+        - "@acanthus/ccf-typegen"
     validations:
       required: true
   - type: input
