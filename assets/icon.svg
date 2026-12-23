@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <rect width="128" height="128" rx="24" fill="#1f3a4d"/>
+  <!-- abacus -->
+  <rect x="20" y="18" width="88" height="10" rx="3" fill="#f3ead7"/>
+  <!-- capital: three acanthus leaves -->
+  <g fill="#7fc29b">
+    <path d="M44 66C28 62 20 48 24 32c10 1 15 6 18 12 4 7 5 14 2 22z"/>
+    <path d="M84 66c16-4 24-18 20-34-10 1-15 6-18 12-4 7-5 14-2 22z"/>
+  </g>
+  <path d="M64 68C48 60 46 44 64 30c18 14 16 30 0 38z" fill="#a9dcbc"/>
+  <path d="M64 38v28M64 50l-7-6M64 50l7-6M64 59l-7-6M64 59l7-6" stroke="#1f3a4d" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+  <!-- neck, fluted shaft, base -->
+  <rect x="34" y="68" width="60" height="6" rx="3" fill="#f3ead7"/>
+  <g fill="#f3ead7">
+    <rect x="38" y="77" width="10" height="24" rx="2"/>
+    <rect x="52" y="77" width="10" height="24" rx="2"/>
+    <rect x="66" y="77" width="10" height="24" rx="2"/>
+    <rect x="80" y="77" width="10" height="24" rx="2"/>
+  </g>
+  <rect x="28" y="104" width="72" height="8" rx="3" fill="#f3ead7"/>
+</svg>

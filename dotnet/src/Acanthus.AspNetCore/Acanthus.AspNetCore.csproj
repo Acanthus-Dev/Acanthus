@@ -3,7 +3,7 @@
     <PackageId>Acanthus.AspNetCore</PackageId>
     <RootNamespace>Acanthus.AspNetCore</RootNamespace>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
-    <Description>Acanthus. ASP.NET Core integration for CCF (Corinthian Columnar Format): output formatter, content negotiation, schema endpoint and metrics. JSON stays the default; clients opt in with Accept: application/vnd.ccf.</Description>
+    <Description>Makes large JSON list responses from ASP.NET Core smaller, without changing your API. Clients that send Accept: application/vnd.ccf get CCF (Corinthian Columnar Format), a compact binary format with no repeated property names; every other client keeps getting JSON. Includes the output formatter, minimal API results, the schema endpoint, metrics and automatic JSON fallback.</Description>
   </PropertyGroup>
   <ItemGroup>
     <FrameworkReference Include="Microsoft.AspNetCore.App" />

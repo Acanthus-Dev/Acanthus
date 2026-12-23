@@ -7,7 +7,8 @@
     <PackageProjectUrl>https://github.com/Acanthus-Dev/Acanthus</PackageProjectUrl>
     <RepositoryUrl>https://github.com/Acanthus-Dev/Acanthus</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
-    <PackageTags>acanthus;ccf;corinthian-columnar-format;columnar;binary;serialization;aspnetcore;content-negotiation;api;json-alternative;typescript</PackageTags>
+    <PackageTags>acanthus;ccf;corinthian-columnar-format;columnar;binary;serialization;aspnetcore;content-negotiation;api;rest;json;json-alternative;performance</PackageTags>
+    <PackageIcon>icon.png</PackageIcon>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <EnablePackageValidation>true</EnablePackageValidation>
@@ -19,6 +20,8 @@
   </PropertyGroup>
   <ItemGroup>
     <None Include="$(MSBuildThisFileDirectory)../../LICENSE" Pack="true" PackagePath="/" Link="LICENSE" />
+    <!-- Rendered from assets/icon.svg. -->
+    <None Include="$(MSBuildThisFileDirectory)../../assets/icon.png" Pack="true" PackagePath="/" Link="icon.png" />
     <None Include="README.md" Pack="true" PackagePath="/" Condition="Exists('README.md')" />
   </ItemGroup>
 </Project>

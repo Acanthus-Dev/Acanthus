@@ -3,7 +3,7 @@
     <PackageId>Acanthus.Scalar</PackageId>
     <RootNamespace>Acanthus.Scalar</RootNamespace>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
-    <Description>Acanthus. Development tooling for CCF (Corinthian Columnar Format) in ASP.NET Core: describes CCF in the OpenAPI document and lets the Scalar API reference show CCF responses as decoded JSON, with an on/off toggle.</Description>
+    <Description>Lets you read compact binary CCF responses as JSON in the Scalar API reference while you develop. Adds a decode toggle to Scalar and lists CCF (Corinthian Columnar Format) responses in the OpenAPI document. A development tool for APIs that use Acanthus.AspNetCore.</Description>
   </PropertyGroup>
   <ItemGroup>
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
