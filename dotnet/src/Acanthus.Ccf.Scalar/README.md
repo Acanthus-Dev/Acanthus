@@ -48,4 +48,4 @@ public record Product(int Id, string Name, decimal Price);
 
 Depends on `Scalar.AspNetCore` 2.x from 2.18.2 (tested with 2.18.2 and 2.21.0; the script relies on Scalar's `customFetch` and JavaScript-configuration options, so a Scalar 3.0 needs a new release of this package) and `Microsoft.AspNetCore.OpenApi`. Requires `AddCcf()` from `Acanthus.Ccf.AspNetCore`. You do not need to reference `Microsoft.AspNetCore.OpenApi` yourself (the package carries the build setting its source generator needs). A browser test in the repository's CI drives the toggle in the real Scalar UI.
 
-[Guide](https://github.com/Acanthus-Dev/Acanthus/blob/main/docs/GUIDE.md) · [Source](https://github.com/Acanthus-Dev/Acanthus)
+[Guide](https://github.com/Acanthus-Dev/Ccf/blob/main/docs/GUIDE.md) · [Source](https://github.com/Acanthus-Dev/Ccf)

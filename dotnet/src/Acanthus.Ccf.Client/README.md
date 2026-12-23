@@ -49,4 +49,4 @@ Register a `CcfClient` once and reuse it: the schema cache and the single-flight
 
 `CcfClientOptions`: `Features`, `SchemaPathPrefix` (default `/ccf/schemas`), `SchemaCache`, `JsonSerializerOptions` (JSON path and the naming policy used to match properties), `Limits`, `IsIdempotent`.
 
-[Guide](https://github.com/Acanthus-Dev/Acanthus/blob/main/docs/GUIDE.md) · [Benchmarks, including where CCF loses](https://github.com/Acanthus-Dev/Acanthus/blob/main/docs/BENCHMARKS.md) · [Source](https://github.com/Acanthus-Dev/Acanthus)
+[Guide](https://github.com/Acanthus-Dev/Ccf/blob/main/docs/GUIDE.md) · [Benchmarks, including where CCF loses](https://github.com/Acanthus-Dev/Ccf/blob/main/docs/BENCHMARKS.md) · [Source](https://github.com/Acanthus-Dev/Ccf)

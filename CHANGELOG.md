@@ -2,7 +2,7 @@
 
 All packages share one version and follow [SemVer](docs/VERSIONING.md). While the version is `0.x`, the public API may change in minor releases; the wire format (version 1) will not.
 
-## 0.1.0-preview.3 (not released yet)
+## 0.1.0-preview.3 (2026-12-23)
 
 ### Changed (breaking)
 All packages have new names, because Acanthus is now a brand and CCF is its first product. Only names change: the types, their members, the settings and the wire format are the same, so old and new versions work together over HTTP.
@@ -17,6 +17,8 @@ All packages have new names, because Acanthus is now a brand and CCF is its firs
 | `@acanthus/typegen` (command `acanthus-typegen`) | `@acanthus/ccf-typegen` (command `acanthus-ccf-typegen`) |
 
 To move: remove the old packages, add the new ones, then change the `using` and `import` lines. Do not reference old and new packages in the same project, because both define the same types. If you filter the logs of the .NET client by category, change `Acanthus.Client` to `Acanthus.Ccf.Client`; the server category stays `Ccf`.
+
+The repository moved to [`Acanthus-Dev/Ccf`](https://github.com/Acanthus-Dev/Ccf); the old address redirects.
 
 ## 0.1.0-preview.2 (2026-12-23)
 

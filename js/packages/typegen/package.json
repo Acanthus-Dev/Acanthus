@@ -33,10 +33,10 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Acanthus-Dev/Acanthus.git",
+    "url": "git+https://github.com/Acanthus-Dev/Ccf.git",
     "directory": "js/packages/typegen"
   },
-  "homepage": "https://github.com/Acanthus-Dev/Acanthus#readme",
+  "homepage": "https://github.com/Acanthus-Dev/Ccf#readme",
   "keywords": [
     "ccf",
     "acanthus",
