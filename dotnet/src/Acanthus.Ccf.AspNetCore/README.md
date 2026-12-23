@@ -34,4 +34,4 @@ public record Product(int Id, string Name, decimal Price);
 
 .NET callers use [`Acanthus.Ccf.Client`](https://www.nuget.org/packages/Acanthus.Ccf.Client). Browser and Node callers need the JavaScript decoder from the repository.
 
-[Guide](https://github.com/Acanthus-Dev/Acanthus/blob/main/docs/GUIDE.md) · [Benchmarks, including where CCF loses](https://github.com/Acanthus-Dev/Acanthus/blob/main/docs/BENCHMARKS.md) · [Metrics](https://github.com/Acanthus-Dev/Acanthus/blob/main/docs/OBSERVABILITY.md) · [Source](https://github.com/Acanthus-Dev/Acanthus)
+[Guide](https://github.com/Acanthus-Dev/CCF/blob/main/docs/GUIDE.md) · [Benchmarks, including where CCF loses](https://github.com/Acanthus-Dev/CCF/blob/main/docs/BENCHMARKS.md) · [Metrics](https://github.com/Acanthus-Dev/CCF/blob/main/docs/OBSERVABILITY.md) · [Source](https://github.com/Acanthus-Dev/CCF)

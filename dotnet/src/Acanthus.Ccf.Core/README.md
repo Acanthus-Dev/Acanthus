@@ -40,4 +40,4 @@ public class Product
 - A decode failure is always a `CcfFormatException` with a `CcfErrorCode`. An encode failure is a `CcfEncodeException`.
 - `CcfLimits` bounds rows, payload size and string length.
 
-[Wire format specification](https://github.com/Acanthus-Dev/Acanthus/blob/main/docs/SPEC.md) · [Benchmarks, including where CCF loses](https://github.com/Acanthus-Dev/Acanthus/blob/main/docs/BENCHMARKS.md) · [Source](https://github.com/Acanthus-Dev/Acanthus)
+[Wire format specification](https://github.com/Acanthus-Dev/CCF/blob/main/docs/SPEC.md) · [Benchmarks, including where CCF loses](https://github.com/Acanthus-Dev/CCF/blob/main/docs/BENCHMARKS.md) · [Source](https://github.com/Acanthus-Dev/CCF)

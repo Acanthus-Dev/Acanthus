@@ -1,6 +1,6 @@
 # Acanthus
 
-[![CI](https://github.com/Acanthus-Dev/Acanthus/actions/workflows/ci.yml/badge.svg)](https://github.com/Acanthus-Dev/Acanthus/actions/workflows/ci.yml) [![NuGet](https://img.shields.io/nuget/vpre/Acanthus.Ccf.AspNetCore.svg)](https://www.nuget.org/packages/Acanthus.Ccf.AspNetCore) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) ![.NET 10](https://img.shields.io/badge/.NET-10-512bd4) ![status: 0.1 preview](https://img.shields.io/badge/status-0.1%20preview-orange)
+[![CI](https://github.com/Acanthus-Dev/CCF/actions/workflows/ci.yml/badge.svg)](https://github.com/Acanthus-Dev/CCF/actions/workflows/ci.yml) [![NuGet](https://img.shields.io/nuget/vpre/Acanthus.Ccf.AspNetCore.svg)](https://www.nuget.org/packages/Acanthus.Ccf.AspNetCore) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) ![.NET 10](https://img.shields.io/badge/.NET-10-512bd4) ![status: 0.1 preview](https://img.shields.io/badge/status-0.1%20preview-orange)
 
 **Large JSON lists repeat every property name in every row.** A list of 1,000 products sends `"category"`, `"brand"` and `"price"` 1,000 times each, and often the same few values too.
 
