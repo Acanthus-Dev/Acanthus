@@ -1,6 +1,6 @@
 {
   "name": "@acanthus/typegen",
-  "version": "0.1.0",
+  "version": "0.1.0-preview.2",
   "description": "Acanthus: generates TypeScript interfaces from CCF (Corinthian Columnar Format) schemas",
   "type": "module",
   "license": "MIT",
@@ -23,7 +23,7 @@
     "node": ">=20"
   },
   "dependencies": {
-    "@acanthus/client": "0.1.0"
+    "@acanthus/client": "0.1.0-preview.2"
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",
