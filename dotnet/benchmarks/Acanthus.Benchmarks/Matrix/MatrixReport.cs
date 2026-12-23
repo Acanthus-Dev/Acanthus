@@ -67,7 +67,7 @@ internal static class MatrixReport
     public static string Times(string resultsDirectory)
     {
         var results = new Dictionary<(string Method, string Parameters), (double Mean, long Allocated)>();
-        foreach (var file in Directory.GetFiles(resultsDirectory, "*Matrix*-report-brief.json"))
+        foreach (var file in Directory.GetFiles(resultsDirectory, "*Matrix*-report-brief.json", SearchOption.AllDirectories))
         {
             using var doc = JsonDocument.Parse(File.ReadAllText(file));
             foreach (var b in doc.RootElement.GetProperty("Benchmarks").EnumerateArray())
@@ -90,6 +90,14 @@ internal static class MatrixReport
         }
 
         var sb = new StringBuilder();
+        foreach (var codec in Enum.GetValues<Codec>())
+        {
+            sb.Append($"**Server total: encode + {codec}, µs** (sum of the two means)\n\n");
+            Table(sb, (s, r, f) => Us(Get("Encode", s, r, f).Mean + Get("Compress", s, r, f, codec).Mean));
+            sb.Append($"**Client total: {codec} decompress + decode, µs** (sum of the two means)\n\n");
+            Table(sb, (s, r, f) => Us(Get("Decode", s, r, f).Mean + Get("Decompress", s, r, f, codec).Mean));
+        }
+
         foreach (var method in new[] { "Encode", "Decode" })
         {
             sb.Append($"**{method}, mean time in µs**\n\n");
