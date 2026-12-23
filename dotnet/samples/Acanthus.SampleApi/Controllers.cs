@@ -1,3 +1,4 @@
+using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Acanthus.SampleApi;
@@ -17,6 +18,10 @@ public sealed class ProductsController : ControllerBase
     /// <summary>All 500 products.</summary>
     [HttpGet("/products")]
     public ActionResult<List<Product>> GetAll() => _data.Products.ToList();
+
+    /// <summary>A large generated product list (10,000 rows by default): the size comparison of the sample client.</summary>
+    [HttpGet("/products/large")]
+    public ActionResult<List<Product>> GetLarge([Range(1, SampleData.MaxLargeRows)] int count = 10_000) => SampleData.LargeProducts(count);
 
     /// <summary>One product, as a single-object CCF response.</summary>
     [HttpGet("/products/{id:long}")]
