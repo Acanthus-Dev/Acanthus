@@ -1,5 +1,5 @@
 blank_issues_enabled: true
 contact_links:
   - name: Opt-in guide and troubleshooting
-    url: https://github.com/Acanthus-Dev/CCF/blob/main/docs/GUIDE.md
+    url: https://github.com/Acanthus-Dev/Ccf/blob/main/docs/GUIDE.md
     about: Why am I still getting JSON? Which types are supported? Start here.

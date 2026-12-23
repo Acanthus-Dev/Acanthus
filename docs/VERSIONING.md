@@ -24,7 +24,7 @@ All packages follow **SemVer 2.0**, and `Acanthus.Ccf.Core`, `Acanthus.Ccf.AspNe
 
 One-time setup:
 
-1. On nuget.org, under **Trusted Publishing**, add a policy: repository owner `Acanthus-Dev`, repository `CCF`, workflow file `release.yml`, environment `nuget`. The policy names the repository, so update it if the repository is renamed.
+1. On nuget.org, under **Trusted Publishing**, add a policy: repository owner `Acanthus-Dev`, repository `Ccf`, workflow file `release.yml`, environment `nuget`. The policy names the repository, so update it if the repository is renamed.
 2. In the GitHub repository settings, create the environment `nuget` **with required reviewers** before pushing the first tag. GitHub creates a missing environment by itself, without reviewers.
 3. Add the repository variable `NUGET_USER` with the nuget.org profile name (not an email address).
 
