@@ -5,7 +5,7 @@ CCF is an optimisation, never a dependency. JSON remains the default; a client g
 ## 1. Before you start
 
 - Measure first. CCF pays off on tables whose columns repeat, are numeric or are small (`docs/BENCHMARKS.md`: dictionary-mode decode 1.9x–5.8x faster than System.Text.Json source-gen in .NET across the four 500 and 5,000-row sets, and 11%–13% of the raw JSON size on repetitive data). It does **not** help payloads dominated by long, mostly unique strings (`docs/BENCHMARKS.md`, "When not to use CCF"): compress CCF responses there, or keep those endpoints on JSON.
-- Packages (MIT license): NuGet `Acanthus.AspNetCore` on the server (it brings `Acanthus.Core`), `Acanthus.Client` for .NET callers, npm `@acanthus/client` for browsers and Node 20+ (and `@acanthus/typegen` for generated types); the npm packages are not published yet, so build them from `js/`. The NuGet packages are previews: add them with `--prerelease`. Namespaces match the package names (`using Acanthus.AspNetCore;`; the core types are in `Acanthus`). Everything targets `net10.0`.
+- Packages (MIT license): NuGet `Acanthus.AspNetCore` on the server (it brings `Acanthus.Core`), `Acanthus.Client` for .NET callers, npm `@acanthus/client` for browsers and Node 20+ (and `@acanthus/typegen` for generated types). All of them are previews; the NuGet packages need `--prerelease` when you add them. Namespaces match the package names (`using Acanthus.AspNetCore;`; the core types are in `Acanthus`). Everything targets `net10.0`.
 
 ## 2. Enable it
 
