@@ -29,6 +29,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Acanthus.Core.Tests", "test
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Acanthus.Scalar", "src\Acanthus.Scalar\Acanthus.Scalar.csproj", "{6437F360-5B37-4494-8092-AA2126821DE9}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Acanthus.SampleClient", "samples\Acanthus.SampleClient\Acanthus.SampleClient.csproj", "{A1AB89D1-EB79-4BB8-ADEF-47BDBA7F0BBF}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -147,6 +149,18 @@ Global
 		{6437F360-5B37-4494-8092-AA2126821DE9}.Release|x64.Build.0 = Release|Any CPU
 		{6437F360-5B37-4494-8092-AA2126821DE9}.Release|x86.ActiveCfg = Release|Any CPU
 		{6437F360-5B37-4494-8092-AA2126821DE9}.Release|x86.Build.0 = Release|Any CPU
+		{A1AB89D1-EB79-4BB8-ADEF-47BDBA7F0BBF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A1AB89D1-EB79-4BB8-ADEF-47BDBA7F0BBF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A1AB89D1-EB79-4BB8-ADEF-47BDBA7F0BBF}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{A1AB89D1-EB79-4BB8-ADEF-47BDBA7F0BBF}.Debug|x64.Build.0 = Debug|Any CPU
+		{A1AB89D1-EB79-4BB8-ADEF-47BDBA7F0BBF}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{A1AB89D1-EB79-4BB8-ADEF-47BDBA7F0BBF}.Debug|x86.Build.0 = Debug|Any CPU
+		{A1AB89D1-EB79-4BB8-ADEF-47BDBA7F0BBF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A1AB89D1-EB79-4BB8-ADEF-47BDBA7F0BBF}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A1AB89D1-EB79-4BB8-ADEF-47BDBA7F0BBF}.Release|x64.ActiveCfg = Release|Any CPU
+		{A1AB89D1-EB79-4BB8-ADEF-47BDBA7F0BBF}.Release|x64.Build.0 = Release|Any CPU
+		{A1AB89D1-EB79-4BB8-ADEF-47BDBA7F0BBF}.Release|x86.ActiveCfg = Release|Any CPU
+		{A1AB89D1-EB79-4BB8-ADEF-47BDBA7F0BBF}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -161,5 +175,6 @@ Global
 		{C9C01F17-51FD-4151-A81F-67256C92D517} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
 		{7C1A42A9-2773-45D7-90B3-7C88B31BA8DE} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
 		{6437F360-5B37-4494-8092-AA2126821DE9} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
+		{A1AB89D1-EB79-4BB8-ADEF-47BDBA7F0BBF} = {5D20AA90-6969-D8BD-9DCD-8634F4692FDA}
 	EndGlobalSection
 EndGlobal

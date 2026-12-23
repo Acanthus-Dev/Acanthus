@@ -43,7 +43,9 @@ TypeScript
 ```bash
 # .NET
 cd dotnet && dotnet build && dotnet test
-dotnet run -c Release --project benchmarks/Acanthus.Benchmarks -- --filter "*"   # BenchmarkDotNet (about 15 min)
+dotnet run -c Release --project benchmarks/Acanthus.Benchmarks -- --filter "*"   # BenchmarkDotNet, everything (about 50 min)
+cd dotnet && dotnet run -c Release --project benchmarks/Acanthus.Benchmarks -- matrix-sizes    # CCF, JSON, MessagePack, Protobuf: round-trip check and size tables
+cd dotnet && dotnet run -c Release --project benchmarks/Acanthus.Benchmarks -- matrix-report   # time tables from the last "*Matrix*" run
 cd dotnet && dotnet run -c Release --project benchmarks/Acanthus.Benchmarks -- export   # datasets + size table into bench-data/
 cd js && npm run build && npm run bench && npm run bench:browser   # JS decode benchmarks (Node, Chromium)
 
@@ -53,6 +55,8 @@ npm run build
 
 # Run the sample API (JSON by default; try `curl -H 'Accept: application/vnd.ccf; features=d' http://localhost:5000/products`)
 cd dotnet && dotnet run --project samples/Acanthus.SampleApi
+# Console client: prints the JSON and CCF size of /products/large (start the sample API first)
+cd dotnet && dotnet run --project samples/Acanthus.SampleClient
 # The sample also serves its OpenAPI document at /openapi/v1.json and the Scalar UI at /scalar/v1 (CCF-capable operations list application/vnd.ccf; both come from the Acanthus.Scalar package in src/Acanthus.Scalar, the CCF viewer is mapped in Development only).
 # To read a CCF response in Scalar, send the request with `Accept: application/vnd.ccf` and switch the "CCF decode" toggle (bottom right, off by default) ON before sending: a script (/ccf/scalar-viewer.js) posts the payload to POST /ccf/decode and Scalar shows the decoded JSON (x-ccf-* response headers show size and schema id). OFF shows the raw binary response.
 

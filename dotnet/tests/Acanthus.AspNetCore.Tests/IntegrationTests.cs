@@ -50,6 +50,28 @@ public class IntegrationTests : IClassFixture<DefaultHostFixture>
         Assert.Equal("active", doc.RootElement[0].GetProperty("status").GetString());
     }
 
+    [Fact]
+    public async Task The_large_product_list_is_the_same_in_json_and_ccf()
+    {
+        var (json, jsonBody) = await _host.GetBytesAsync("/products/large?count=2000", null);
+        var (ccf, ccfBody) = await _host.GetBytesAsync("/products/large?count=2000", "application/vnd.ccf; features=d");
+
+        Assert.Equal("application/json; charset=utf-8", json.ContentType());
+        Assert.Equal("application/vnd.ccf; features=d", ccf.ContentType());
+        Assert.True(CcfSchemaBuilder.TryBuild(typeof(List<Acanthus.SampleApi.Product>), new CcfSchemaOptions { JsonSerializerOptions = Web }, out var schema, out _));
+        var fromCcf = CcfDecoder.Decode<List<Acanthus.SampleApi.Product>>(ccfBody, schema);
+        Assert.Equal(2000, fromCcf.Count);
+        var fromJson = JsonSerializer.Deserialize<List<Acanthus.SampleApi.Product>>(jsonBody, Web)!;
+        Assert.Equal(
+            fromJson.Select(p => (p.Id, p.Name, p.Price, p.Status, p.Stock)),
+            fromCcf.Select(p => (p.Id, p.Name, p.Price, p.Status, p.Stock)));
+    }
+
+    private static readonly JsonSerializerOptions Web = new(JsonSerializerDefaults.Web)
+    {
+        Converters = { new System.Text.Json.Serialization.JsonStringEnumConverter() },
+    };
+
     [Theory]
     [InlineData("application/vnd.ccf")]
     [InlineData("application/vnd.ccf, application/json;q=0.5")]

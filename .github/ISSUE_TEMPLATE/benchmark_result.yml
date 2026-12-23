@@ -1,0 +1,24 @@
+name: Benchmark result
+description: Share how CCF did on your data, good or bad
+labels: [benchmark]
+body:
+  - type: textarea
+    id: data
+    attributes:
+      label: Data
+      description: Row count and columns (types, how repetitive, how many nulls). No private data, please.
+    validations:
+      required: true
+  - type: textarea
+    id: numbers
+    attributes:
+      label: Numbers
+      description: Sizes and times you measured, for CCF and for what you compared it with, with the compression level.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Hardware, runtime and command
+    validations:
+      required: true

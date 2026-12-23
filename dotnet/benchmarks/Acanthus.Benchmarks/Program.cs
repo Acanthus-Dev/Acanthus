@@ -2,13 +2,28 @@ using System.Text;
 using System.Text.Json;
 using BenchmarkDotNet.Running;
 using Acanthus.Benchmarks;
+using Acanthus.Benchmarks.Matrix;
 
 // dotnet run -c Release --project benchmarks/Acanthus.Benchmarks -- export [dir]   write the datasets and a size table
+// dotnet run -c Release --project benchmarks/Acanthus.Benchmarks -- matrix-sizes   check every format's round trip, print the size tables
+// dotnet run -c Release --project benchmarks/Acanthus.Benchmarks -- matrix-report [dir]   print the time tables from BenchmarkDotNet's results
 // dotnet run -c Release --project benchmarks/Acanthus.Benchmarks -- <BenchmarkDotNet args>   e.g. --filter "*Decode_Products500*"
 if (args.Length > 0 && args[0] == "export")
 {
     var dir = args.Length > 1 ? args[1] : Path.Combine(Datasets.RepoRoot(), "bench-data");
     Exporter.Run(dir);
+    return;
+}
+
+if (args.Length > 0 && args[0] == "matrix-sizes")
+{
+    Console.WriteLine(MatrixReport.Sizes());
+    return;
+}
+
+if (args.Length > 0 && args[0] == "matrix-report")
+{
+    Console.WriteLine(MatrixReport.Times(args.Length > 1 ? args[1] : Path.Combine("BenchmarkDotNet.Artifacts", "results")));
     return;
 }
 

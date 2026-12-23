@@ -1,0 +1,23 @@
+name: Feature request
+description: Suggest an improvement to the libraries, clients or documentation
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The wire format (docs/SPEC.md) is frozen at version 1. Compression, encryption and request bodies are out of scope.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do?
+      description: The problem, with the shape of the data and the client you use.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What would you like to see?
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives you considered

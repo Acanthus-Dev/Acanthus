@@ -30,6 +30,31 @@ public sealed class SampleData
     /// <summary>Six rows of every scalar type.</summary>
     public IReadOnlyList<AllTypes> AllTypes { get; }
 
+    /// <summary>Most rows <see cref="LargeProducts"/> is asked for; a client's default row limit is also 100,000.</summary>
+    public const int MaxLargeRows = 100_000;
+
+    /// <summary>Generated products, the same for every call (fixed seed).</summary>
+    public static List<Product> LargeProducts(int count)
+    {
+        string[] adjectives = { "Steel", "Deluxe", "Compact", "Silent", "Rapid", "Eco", "Smart", "Classic", "Ultra", "Pocket" };
+        string[] nouns = { "Monitor", "Keyboard", "Mouse", "Dock", "Router", "Camera", "Speaker", "Charger", "Cable", "Lamp" };
+        var random = new Random(42);
+        var products = new List<Product>(count);
+        for (var i = 0; i < count; i++)
+        {
+            products.Add(new Product
+            {
+                Id = 1001 + i,
+                Name = adjectives[random.Next(adjectives.Length)] + " " + nouns[random.Next(nouns.Length)],
+                Price = random.Next(199, 100_000) / 100m,
+                Status = random.Next(100) < 90 ? ProductStatus.active : ProductStatus.discontinued,
+                Stock = (uint)random.Next(0, 1000),
+            });
+        }
+
+        return products;
+    }
+
     private static T Load<T>(string file) =>
         JsonSerializer.Deserialize<T>(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "data", file)), Json)!;
 }
