@@ -1,10 +1,36 @@
-# Acanthus.Client (.NET)
+# Acanthus.Client
 
-An `HttpClient` helper that asks for CCF, the Corinthian Columnar Format (`Accept: application/vnd.ccf; features=d`), decodes the response into your type, and falls back to JSON whenever anything goes wrong. It depends on `Acanthus.Core`, `System.Net.Http.Json` and `Microsoft.Extensions.Logging.Abstractions`.
+Large JSON lists repeat every property name in every row. Acanthus sends the same list as columns, with each name left out, to the clients that ask for it. Every other client keeps getting JSON.
+
+The format is called **CCF**, the *Corinthian Columnar Format*: a compact binary layout that stores all the values of one property together, like a column in a spreadsheet.
+
+> **Preview.** The public API may still change in `0.x`. The wire format (version 1) will not.
+
+This package is the **.NET client**: an `HttpClient` helper that asks for CCF, decodes it into your types and falls back to JSON whenever the server does not offer it or something goes wrong.
+
+```bash
+dotnet add package Acanthus.Client --prerelease
+```
 
 ```csharp
-var order = await http.GetFromCcfAsync<Order>("/orders/7");          // extension method
-var client = new CcfClient(http, new CcfClientOptions(), logger);    // or keep a client: it holds the schema cache
+using Acanthus.Client;
+
+using var http = new HttpClient { BaseAddress = new Uri("http://localhost:5000") };
+var products = await http.GetFromCcfAsync<List<Product>>("/products");
+Console.WriteLine($"{products?.Count} products");
+
+public class Product
+{
+    public int Id { get; set; }
+    public string Name { get; set; } = "";
+    public decimal Price { get; set; }
+}
+```
+
+To set options, create a client and keep it:
+
+```csharp
+var client = new CcfClient(http, new CcfClientOptions { SchemaPathPrefix = "/ccf/schemas" });
 var products = await client.GetAsync<List<Product>>("/products");
 ```
 
@@ -22,3 +48,5 @@ Register a `CcfClient` once and reuse it: the schema cache and the single-flight
 ## Options
 
 `CcfClientOptions`: `Features`, `SchemaPathPrefix` (default `/ccf/schemas`), `SchemaCache`, `JsonSerializerOptions` (JSON path and the naming policy used to match properties), `Limits`, `IsIdempotent`.
+
+[Guide](https://github.com/Acanthus-Dev/Acanthus/blob/main/docs/GUIDE.md) · [Benchmarks, including where CCF loses](https://github.com/Acanthus-Dev/Acanthus/blob/main/docs/BENCHMARKS.md) · [Source](https://github.com/Acanthus-Dev/Acanthus)

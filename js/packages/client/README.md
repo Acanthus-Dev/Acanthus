@@ -1,6 +1,8 @@
 # @acanthus/client
 
-CCF (Corinthian Columnar Format) client for browsers and Node 20+. Zero runtime dependencies, ES modules, strict TypeScript.
+Large JSON lists repeat every property name in every row. Acanthus sends the same list as columns, with each name left out, to the clients that ask for it. This package is the client for browsers and Node 20+: it asks for CCF (Corinthian Columnar Format, a compact binary layout), decodes it, and falls back to JSON. Zero runtime dependencies, ES modules, strict TypeScript.
+
+> **Not on npm yet.** Build it from the repository: `cd js && npm install && npm run build && npm pack --workspace packages/client`, then install the `.tgz` file.
 
 ```ts
 import { createCcfClient, IndexedDbSchemaCache } from "@acanthus/client";
