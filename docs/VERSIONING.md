@@ -42,6 +42,8 @@ npm publish --workspace packages/client --tag latest    # npm asks for an explic
 npm publish --workspace packages/typegen --tag latest
 ```
 
+npm may hold an upload as *staged* until a maintainer approves it with two-factor authentication, on npmjs.com or with `npm stage approve <stage-id>`. Until then a new package shows only an empty `0.0.0-stage` version. The release is done when `npm view @acanthus/client dist-tags` shows the new version as `latest`.
+
 Use `--tag next` for a pre-release once a stable version exists.
 
 A published version cannot be replaced, only unlisted; fix a bad release with a new version.

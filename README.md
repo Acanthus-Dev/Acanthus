@@ -90,11 +90,10 @@ public record Product(int Id, string Name, decimal Price);
 
 ## Browser and Node client
 
-Browsers cannot read CCF by themselves: a page needs a JavaScript decoder. This repository has one, `@acanthus/client` (TypeScript, no runtime dependencies), but **it is not on npm yet**. Until then, build it from source:
+Browsers cannot read CCF by themselves: a page needs a JavaScript decoder. `@acanthus/client` is one (TypeScript, no runtime dependencies):
 
 ```bash
-cd js && npm install && npm run build && npm pack --workspace packages/client   # creates acanthus-client-0.1.0-preview.2.tgz
-npm install /path/to/acanthus-client-0.1.0-preview.2.tgz                        # in your own project
+npm install @acanthus/client
 ```
 
 ```ts
@@ -159,7 +158,7 @@ CCF responses carry `Vary: Accept`, so caches that respect it keep the two versi
 | [`Acanthus.Client`](dotnet/src/Acanthus.Client/README.md) | .NET client for `HttpClient` |
 | [`Acanthus.Scalar`](dotnet/src/Acanthus.Scalar/README.md) | Development tool: read CCF as JSON in Scalar |
 | [`Acanthus.Core`](dotnet/src/Acanthus.Core/README.md) | Encoder, decoder and schema model |
-| [`@acanthus/client`](js/packages/client/README.md), [`@acanthus/typegen`](js/packages/typegen/README.md) | TypeScript client and type generator (not on npm yet) |
+| [`@acanthus/client`](js/packages/client/README.md), [`@acanthus/typegen`](js/packages/typegen/README.md) | TypeScript client and type generator |
 
 ## Documentation
 

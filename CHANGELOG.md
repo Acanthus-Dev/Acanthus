@@ -5,6 +5,7 @@ All packages share one version and follow [SemVer](docs/VERSIONING.md). While th
 ## 0.1.0-preview.2 (2026-12-23)
 
 ### Added
+- First release of `@acanthus/client` and `@acanthus/typegen` on npm.
 - Benchmarks against MessagePack and Protobuf, with compression timed separately and the schema fetch counted (`docs/BENCHMARKS.md`).
 - `GET /products/large` in the sample API and a console client, `samples/Acanthus.SampleClient`, that prints JSON and CCF sizes.
 - Package icon; plain-language package descriptions and READMEs.
@@ -12,7 +13,7 @@ All packages share one version and follow [SemVer](docs/VERSIONING.md). While th
 
 ### Fixed
 - The sample API started in the Production environment with the documented command, so the "CCF decode" toggle was missing from Scalar.
-- The documented install commands failed: preview packages need `--prerelease`, and the npm packages are not published yet.
+- The documented install commands failed: preview packages need `--prerelease`, and the npm packages did not exist yet.
 - Links in the `Acanthus.Core` package README that did not work on nuget.org.
 
 There are no changes to the libraries' code, public API or wire format.
