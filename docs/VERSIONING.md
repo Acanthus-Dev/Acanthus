@@ -34,4 +34,14 @@ Each release:
 2. Tag that commit and push the tag: `git tag v0.1.0 && git push origin v0.1.0`. A pre-release adds a suffix, such as `v0.1.0-preview.1`; the part before it must still equal `VersionPrefix`.
 3. The workflow checks the tag, builds, tests and packs. Approve the `publish` job to push to nuget.org.
 
+The npm packages are published by hand, from the tagged commit, by a member of the `acanthus` organization on npm. The client goes first, because typegen depends on it:
+
+```bash
+cd js && npm ci && npm run build && npm test
+npm publish --workspace packages/client --tag latest    # npm asks for an explicit tag on pre-releases
+npm publish --workspace packages/typegen --tag latest
+```
+
+Use `--tag next` for a pre-release once a stable version exists.
+
 A published version cannot be replaced, only unlisted; fix a bad release with a new version.

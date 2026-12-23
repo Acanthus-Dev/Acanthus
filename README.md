@@ -93,8 +93,8 @@ public record Product(int Id, string Name, decimal Price);
 Browsers cannot read CCF by themselves: a page needs a JavaScript decoder. This repository has one, `@acanthus/client` (TypeScript, no runtime dependencies), but **it is not on npm yet**. Until then, build it from source:
 
 ```bash
-cd js && npm install && npm run build && npm pack --workspace packages/client   # creates acanthus-client-0.1.0.tgz
-npm install /path/to/acanthus-client-0.1.0.tgz                                  # in your own project
+cd js && npm install && npm run build && npm pack --workspace packages/client   # creates acanthus-client-0.1.0-preview.2.tgz
+npm install /path/to/acanthus-client-0.1.0-preview.2.tgz                        # in your own project
 ```
 
 ```ts

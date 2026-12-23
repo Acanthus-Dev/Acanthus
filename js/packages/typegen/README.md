@@ -2,7 +2,7 @@
 
 `acanthus-typegen` turns a CCF schema (a file or a URL) into TypeScript interfaces for use with `@acanthus/client`.
 
-> **Not on npm yet.** Build it from the repository: `cd js && npm install && npm run build && npm pack --workspace packages/typegen`, then install the `.tgz` file together with the one from `packages/client`.
+**Preview:** `npm install @acanthus/typegen`. The API may still change. To build it from source instead, see the [repository](https://github.com/Acanthus-Dev/Acanthus#readme).
 
 ```bash
 npx @acanthus/typegen schema-Product.json -o product.ts   # installs the `acanthus-typegen` command

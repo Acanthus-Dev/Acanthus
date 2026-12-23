@@ -2,7 +2,7 @@
 
 All packages share one version and follow [SemVer](docs/VERSIONING.md). While the version is `0.x`, the public API may change in minor releases; the wire format (version 1) will not.
 
-## Unreleased
+## 0.1.0-preview.2 (2026-12-23)
 
 ### Added
 - Benchmarks against MessagePack and Protobuf, with compression timed separately and the schema fetch counted (`docs/BENCHMARKS.md`).
