@@ -31,7 +31,7 @@ To set options, create a client and keep it:
 
 ```csharp
 var client = new CcfClient(http, new CcfClientOptions { SchemaPathPrefix = "/ccf/schemas" });
-var products = await client.GetAsync<List<Product>>("/products");
+var list = await client.GetAsync<List<Product>>("/products");
 ```
 
 Register a `CcfClient` once and reuse it: the schema cache and the single-flight schema fetch live inside it. `ILogger<CcfClient>` is optional (resolved from DI when you construct the client through the container, `NullLogger` otherwise).

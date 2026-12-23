@@ -19,12 +19,29 @@ Response size in bytes for 1,000 rows. "+ Brotli" means HTTP compression at the 
 | Mostly numeric | 139,816 | **26,931** | 28,730 | **16,264** | 29,386 | 26,941 |
 | Many nulls | 124,069 | **10,193** | 14,051 | **5,784** | 10,893 | 10,318 |
 
-Encode and decode times are being measured again on one machine for all formats and will be added here.
+Time in microseconds for the same 1,000 rows in .NET, with Brotli included:
+
+| Server: encode + compress | JSON | CCF | MessagePack | Protobuf |
+| --- | ---: | ---: | ---: | ---: |
+| Repetitive strings | 893 | **227** | 703 | 630 |
+| Mostly unique strings | 2,048 | **1,510** | 1,779 | 1,940 |
+| Mostly numeric | 1,820 | **526** | 875 | 999 |
+| Many nulls | 978 | **294** | 423 | 390 |
+
+| Client: decompress + decode | JSON | CCF | MessagePack | Protobuf |
+| --- | ---: | ---: | ---: | ---: |
+| Repetitive strings | 623 | **113** | 228 | 264 |
+| Mostly unique strings | 779 | 523 | **457** | 554 |
+| Mostly numeric | 779 | **188** | 302 | 269 |
+| Many nulls | 563 | 165 | 151 | **140** |
 
 CCF sizes leave out the schema (207 to 438 bytes here), which a client fetches once. **CCF also loses in places:**
 
-- Uncompressed CCF is 2.6 times the size of JSON + Brotli on mostly unique strings (120,851 against 45,896 bytes).
-- For a single row, the first request costs more than JSON because of the schema: 351 against 178 bytes on mostly unique strings.
+- **Worst case:** encoding 10,000 rows of mostly unique text takes 4.8 ms, against 1.3 ms for JSON and 0.5 ms for MessagePack (before compression).
+- Uncompressed, that same text is 2.9 times the size of JSON + Brotli. Turn on compression for CCF too.
+- MessagePack and Protobuf always encode faster than CCF; it wins on the server only once compression is counted.
+- For a single row, the first request is larger than JSON, because the client also fetches the schema.
+- In a browser, `JSON.parse` is usually faster than decoding CCF. There the gain is fewer bytes.
 
 [Full results, method, hardware and the command to repeat them](docs/BENCHMARKS.md).
 
@@ -113,7 +130,7 @@ CCF responses carry `Vary: Accept`, so caches that respect it keep the two versi
 
 **Do not use it for**
 - **single objects and very short lists:** the saving is a few bytes, and the first request also fetches the schema;
-- **long, mostly unique text without HTTP compression:** uncompressed CCF is larger than compressed JSON there (see the benchmarks);
+- **long, mostly unique text without HTTP compression:** uncompressed CCF is 2.6 times the size of JSON + Brotli there at 1,000 rows;
 - **public APIs** whose callers will not add a client library;
 - **types it does not support yet:** `DateOnly`, `TimeOnly`, `TimeSpan`, `byte[]`, dictionaries, polymorphic types, `object`, `JsonElement` and custom converters. These stay JSON;
 - **responses above 100,000 rows** unless you raise the limit on both sides, and streaming: a response is built in memory before it is sent.
