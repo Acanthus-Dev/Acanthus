@@ -150,6 +150,8 @@ _Exit check passed (2026-10-20): .NET and TypeScript decoders both pass all 15 v
 
 - [x] Rename to **Acanthus** (owner decision, DECISIONS #17, 2026-12-22), after nuget.org refused the `v0.1.0-preview.1` and `-preview.2` releases because the `Corinth` package ID prefix is reserved by another account: NuGet `Acanthus.Core`, `Acanthus.AspNetCore`, `Acanthus.Client`, `Acanthus.Scalar`; npm `@acanthus/client`, `@acanthus/typegen`, CLI `acanthus-typegen`; assemblies, namespaces, project folders and `Acanthus.sln`; the sample database is now `AcanthusSample`. Unchanged: the format name CCF (Corinthian Columnar Format), `docs/SPEC.md`, `test-vectors/`, the runtime names. The repository moved to `Acanthus-Dev/Acanthus` (was `Corinth-dev/Corinth`). Nothing was ever published under the Corinth ids.
 
+- [x] Public promotion (owner request, 2026-12-23): benchmarks against MessagePack and Protobuf on four data shapes and four row counts, with a "When not to use CCF" section (`docs/BENCHMARKS.md`; `MessagePack`, `Google.Protobuf` and `Grpc.Tools` are dependencies of the benchmark project only); a console sample and a large product endpoint; the sample API starts in Development so the Scalar toggle works; new READMEs, package descriptions and icon; install commands corrected (`--prerelease`; npm not published); `CONTRIBUTING.md`, `CHANGELOG.md`, issue templates, `docs/good-first-issues.md`; `docs/FRAMEWORK-SUPPORT.md` (investigation only, the choice is the owner's).
+
 **Exit:** packages publishable; rollout guide reviewed by the project owner.
 
 ## Future — Mobile (not in current scope)

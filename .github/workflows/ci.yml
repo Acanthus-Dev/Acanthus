@@ -27,7 +27,10 @@ jobs:
       # Includes the golden-vector conformance tests and a short (4 s) fuzz smoke run.
       - name: Test
         run: dotnet test -c Release --no-build
-      # The three NuGet packages must pack cleanly (metadata, README, XML docs, package validation).
+      # Every benchmarked format must round-trip the benchmark data (no timing here).
+      - name: Benchmark round-trip check
+        run: dotnet run -c Release --no-build --project benchmarks/Acanthus.Benchmarks -- matrix-sizes
+      # The four NuGet packages must pack cleanly (metadata, README, XML docs, package validation).
       - name: Pack
         run: |
           dotnet pack src/Acanthus.Core -c Release --no-build -o artifacts
