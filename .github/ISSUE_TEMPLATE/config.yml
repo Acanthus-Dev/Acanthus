@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Opt-in guide and troubleshooting
+    url: https://github.com/Acanthus-Dev/Acanthus/blob/main/docs/GUIDE.md
+    about: Why am I still getting JSON? Which types are supported? Start here.

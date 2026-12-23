@@ -1,0 +1,44 @@
+name: Bug report
+description: Something decodes wrongly, fails, or behaves differently from the documentation
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      description: The smallest C# type and data that show it. For a decode problem, attach the schema JSON (`GET /ccf/schemas/{id}`) and the payload if they hold no private data.
+    validations:
+      required: true
+  - type: dropdown
+    id: package
+    attributes:
+      label: Package
+      multiple: true
+      options:
+        - Acanthus.Core
+        - Acanthus.AspNetCore
+        - Acanthus.Client
+        - Acanthus.Scalar
+        - "@acanthus/client"
+        - "@acanthus/typegen"
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Versions
+      description: Acanthus version, .NET or Node/browser version, operating system
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: "Log category `Ccf` on the server; the exception and its `CcfErrorCode` on the client."
+      render: text
