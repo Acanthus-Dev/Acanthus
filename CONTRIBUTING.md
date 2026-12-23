@@ -11,7 +11,7 @@ Thank you for helping. Bug reports, benchmark results on real data and documenta
 
 - **The wire format.** [`docs/SPEC.md`](docs/SPEC.md) is normative and frozen at version 1: no changes to encodings, error codes, the media type or the canonical form of schemas.
 - **The golden vectors.** Never edit, delete or regenerate files in [`test-vectors/`](test-vectors/README.md). If your code disagrees with a vector, assume the code is wrong. If you are sure the vector contradicts the spec, open an issue.
-- **Dependencies.** `Acanthus.Core` uses only the .NET base class library and `@acanthus/client` has no runtime dependencies. Ask before adding a dependency to any package.
+- **Dependencies.** `Acanthus.Ccf.Core` uses only the .NET base class library and `@acanthus/ccf-client` has no runtime dependencies. Ask before adding a dependency to any package.
 - Settled design decisions are listed in [`docs/DECISIONS.md`](docs/DECISIONS.md). Compression, encryption and request bodies are out of scope.
 
 ## Build and test
@@ -42,7 +42,7 @@ CI also runs browser tests and an end-to-end test of the TypeScript client again
 - Keep each pull request to one topic.
 - A bug fix comes with a test that failed before the fix.
 - Warnings are errors, and public APIs need XML documentation comments.
-- Avoid LINQ, boxing and per-value reflection in the encoder and decoder. For a performance change, include before and after numbers from `dotnet/benchmarks/Acanthus.Benchmarks`.
+- Avoid LINQ, boxing and per-value reflection in the encoder and decoder. For a performance change, include before and after numbers from `dotnet/benchmarks/Acanthus.Ccf.Benchmarks`.
 - Never publish an estimated number: figures in the documentation come from a run that others can repeat.
 - Update the documentation and [`CHANGELOG.md`](CHANGELOG.md) when behaviour changes.
 

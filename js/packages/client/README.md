@@ -1,17 +1,17 @@
-# @acanthus/client
+# @acanthus/ccf-client
 
 Large JSON lists repeat every property name in every row. Acanthus sends the same list as columns, with each name left out, to the clients that ask for it. This package is the client for browsers and Node 20+: it asks for CCF (Corinthian Columnar Format, a compact binary layout), decodes it, and falls back to JSON. Zero runtime dependencies, ES modules, strict TypeScript.
 
-**Preview:** `npm install @acanthus/client`. The API may still change. To build it from source instead, see the [repository](https://github.com/Acanthus-Dev/Acanthus#readme).
+**Preview:** `npm install @acanthus/ccf-client`. The API may still change. To build it from source instead, see the [repository](https://github.com/Acanthus-Dev/Acanthus#readme).
 
 ```ts
-import { createCcfClient, IndexedDbSchemaCache } from "@acanthus/client";
+import { createCcfClient, IndexedDbSchemaCache } from "@acanthus/ccf-client";
 
 const ccf = createCcfClient({ baseUrl: "https://api.example.com", schemaCache: new IndexedDbSchemaCache() });
 const products = await ccf.get<Product[]>("/products"); // CCF when the server offers it, JSON otherwise
 ```
 
-Create the client once and reuse it: the schema cache and the single-flight schema fetch live inside it. Generate the `Product` type with `acanthus-typegen` (`@acanthus/typegen`).
+Create the client once and reuse it: the schema cache and the single-flight schema fetch live inside it. Generate the `Product` type with `acanthus-ccf-typegen` (`@acanthus/ccf-typegen`).
 
 ## Behaviour you should know
 

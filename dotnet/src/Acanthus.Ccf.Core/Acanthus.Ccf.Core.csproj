@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <PackageId>Acanthus.Ccf.Core</PackageId>
+    <RootNamespace>Acanthus.Ccf</RootNamespace>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <Description>Makes large lists of objects much smaller than JSON by storing each column once and leaving out the repeated property names. The encoder, decoder and schema model of CCF (Corinthian Columnar Format), a compact binary format for API responses. Depends only on the .NET base class library. Most applications should install Acanthus.Ccf.AspNetCore (server) or Acanthus.Ccf.Client (client) instead.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Acanthus.Ccf.Core.Tests" />
+    <InternalsVisibleTo Include="Acanthus.Ccf.Benchmarks" />
+  </ItemGroup>
+</Project>

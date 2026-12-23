@@ -15,11 +15,11 @@ When a string cannot be encoded, the server falls back to JSON and logs the reas
 
 On a type with several string columns you cannot tell which one is at fault.
 
-**Where:** `ByteCount` and its callers in `dotnet/src/Acanthus.Core/CcfColumnWriter.cs`.
+**Where:** `ByteCount` and its callers in `dotnet/src/Acanthus.Ccf.Core/CcfColumnWriter.cs`.
 
 **Done when**
 - both messages contain the field name, in plain and in dictionary mode;
-- unit tests in `Acanthus.Core.Tests` cover both messages in both modes;
+- unit tests in `Acanthus.Ccf.Core.Tests` cover both messages in both modes;
 - no string is formatted unless an error is raised.
 
 ## 2. Count the bytes of a plain string once
@@ -28,7 +28,7 @@ On a type with several string columns you cannot tell which one is at fault.
 
 Plain string columns store all lengths first and then all bytes. `WriteStrings` calls `Utf8Strict.GetByteCount` for each string when it writes the lengths, and `WriteStringBytes` calls it again for the same string when it writes the bytes. The unique-strings shape in `docs/BENCHMARKS.md` exercises this path (nobody has profiled it yet).
 
-**Where:** `WriteStrings` and `WriteStringBytes` in `dotnet/src/Acanthus.Core/CcfColumnWriter.cs`.
+**Where:** `WriteStrings` and `WriteStringBytes` in `dotnet/src/Acanthus.Ccf.Core/CcfColumnWriter.cs`.
 
 **Idea:** make sure the buffer has room, then use the return value of `GetBytes`, or keep the lengths from the first pass in a pooled array.
 
@@ -43,9 +43,9 @@ If the numbers do not improve, that is a useful result too: post them and we clo
 
 **Labels:** good first issue, .NET, sample
 
-`Acanthus.Client` caches schemas in memory, so a short-lived process such as a command-line tool fetches them again on every run. The interface `ICcfSchemaCache` is asynchronous so that a cache can be persistent, but nothing in the repository shows how.
+`Acanthus.Ccf.Client` caches schemas in memory, so a short-lived process such as a command-line tool fetches them again on every run. The interface `ICcfSchemaCache` is asynchronous so that a cache can be persistent, but nothing in the repository shows how.
 
-**Where:** a new class in `dotnet/samples/Acanthus.SampleClient`, passed through `CcfClientOptions.SchemaCache`.
+**Where:** a new class in `dotnet/samples/Acanthus.Ccf.SampleClient`, passed through `CcfClientOptions.SchemaCache`.
 
 **Done when**
 - schemas are stored as `<id>.json` in a folder the user chooses, using the canonical text;
@@ -53,7 +53,7 @@ If the numbers do not improve, that is a useful result too: post them and we clo
 - a second run makes no request to `/ccf/schemas/`;
 - `dotnet/samples/README.md` describes it.
 
-## 4. Document the options of `acanthus-typegen`
+## 4. Document the options of `acanthus-ccf-typegen`
 
 **Labels:** good first issue, documentation, TypeScript
 
@@ -72,7 +72,7 @@ The type generator accepts `--name`, `--int64` and `--decimal` as well as `-o`, 
 
 The repository has a TypeScript client for browsers but no sample page that uses it. A small table of products would show it working.
 
-**Where:** a static page served by `dotnet/samples/Acanthus.SampleApi`, using the build output of `js/packages/client` and the endpoint `/products/large`.
+**Where:** a static page served by `dotnet/samples/Acanthus.Ccf.SampleApi`, using the build output of `js/packages/client` and the endpoint `/products/large`.
 
 **Done when**
 - the page loads the products with `createCcfClient` and shows them in a table;

@@ -152,6 +152,8 @@ _Exit check passed (2026-10-20): .NET and TypeScript decoders both pass all 15 v
 
 - [x] Public promotion (owner request, 2026-12-23): benchmarks against MessagePack and Protobuf on four data shapes and four row counts, with a "When not to use CCF" section (`docs/BENCHMARKS.md`; `MessagePack`, `Google.Protobuf` and `Grpc.Tools` are dependencies of the benchmark project only); a console sample and a large product endpoint; the sample API starts in Development so the Scalar toggle works; new READMEs, package descriptions and icon; install commands corrected (`--prerelease`; npm not published); `CONTRIBUTING.md`, `CHANGELOG.md`, issue templates, `docs/good-first-issues.md`; `docs/FRAMEWORK-SUPPORT.md` (investigation only, the choice is the owner's).
 
+- [x] Rename to **`Acanthus.Ccf.*`** (owner decision, DECISIONS #18, 2026-12-23): NuGet `Acanthus.Ccf.Core`, `Acanthus.Ccf.AspNetCore`, `Acanthus.Ccf.Client`, `Acanthus.Ccf.Scalar`; npm `@acanthus/ccf-client`, `@acanthus/ccf-typegen`, CLI `acanthus-ccf-typegen`; assemblies, namespaces and project folders. Unchanged: `Acanthus.sln`, the repository, type names, runtime names, `docs/SPEC.md`, `test-vectors/`. Earlier entries in this file keep the names of their time.
+
 **Exit:** packages publishable; rollout guide reviewed by the project owner.
 
 ## Future — Mobile (not in current scope)

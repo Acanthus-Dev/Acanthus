@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <PackageId>Acanthus.Ccf.Client</PackageId>
+    <RootNamespace>Acanthus.Ccf.Client</RootNamespace>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <Description>Downloads large API lists in fewer bytes with one HttpClient call, and falls back to JSON when the server does not support it. Asks for CCF (Corinthian Columnar Format), a compact binary format with no repeated property names, fetches and caches the schema, and decodes into your own types. For APIs that use Acanthus.Ccf.AspNetCore.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Acanthus.Ccf.Core\Acanthus.Ccf.Core.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.13" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Acanthus.Ccf.Client.Tests" />
+  </ItemGroup>
+</Project>

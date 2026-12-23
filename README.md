@@ -1,6 +1,6 @@
 # Acanthus
 
-[![CI](https://github.com/Acanthus-Dev/Acanthus/actions/workflows/ci.yml/badge.svg)](https://github.com/Acanthus-Dev/Acanthus/actions/workflows/ci.yml) [![NuGet](https://img.shields.io/nuget/vpre/Acanthus.AspNetCore.svg)](https://www.nuget.org/packages/Acanthus.AspNetCore) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) ![.NET 10](https://img.shields.io/badge/.NET-10-512bd4) ![status: 0.1 preview](https://img.shields.io/badge/status-0.1%20preview-orange)
+[![CI](https://github.com/Acanthus-Dev/Acanthus/actions/workflows/ci.yml/badge.svg)](https://github.com/Acanthus-Dev/Acanthus/actions/workflows/ci.yml) [![NuGet](https://img.shields.io/nuget/vpre/Acanthus.Ccf.AspNetCore.svg)](https://www.nuget.org/packages/Acanthus.Ccf.AspNetCore) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) ![.NET 10](https://img.shields.io/badge/.NET-10-512bd4) ![status: 0.1 preview](https://img.shields.io/badge/status-0.1%20preview-orange)
 
 **Large JSON lists repeat every property name in every row.** A list of 1,000 products sends `"category"`, `"brand"` and `"price"` 1,000 times each, and often the same few values too.
 
@@ -50,15 +50,15 @@ CCF sizes leave out the schema (207 to 438 bytes here), which a client fetches o
 The packages are previews, so `--prerelease` is needed. They target .NET 10.
 
 ```bash
-dotnet add package Acanthus.AspNetCore --prerelease   # server
-dotnet add package Acanthus.Client --prerelease       # .NET client
-dotnet add package Acanthus.Scalar --prerelease       # optional: read CCF in the Scalar API reference
+dotnet add package Acanthus.Ccf.AspNetCore --prerelease   # server
+dotnet add package Acanthus.Ccf.Client --prerelease       # .NET client
+dotnet add package Acanthus.Ccf.Scalar --prerelease       # optional: read CCF in the Scalar API reference
 ```
 
 ## Server
 
 ```csharp
-using Acanthus.AspNetCore;
+using Acanthus.Ccf.AspNetCore;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddCcf();
@@ -79,7 +79,7 @@ Using controllers? Call `AddControllers()` and `AddCcf()`; your actions need no 
 ## .NET client
 
 ```csharp
-using Acanthus.Client;
+using Acanthus.Ccf.Client;
 
 using var http = new HttpClient { BaseAddress = new Uri("http://localhost:5000") };
 var products = await http.GetFromCcfAsync<List<Product>>("/products");
@@ -90,14 +90,14 @@ public record Product(int Id, string Name, decimal Price);
 
 ## Browser and Node client
 
-Browsers cannot read CCF by themselves: a page needs a JavaScript decoder. `@acanthus/client` is one (TypeScript, no runtime dependencies):
+Browsers cannot read CCF by themselves: a page needs a JavaScript decoder. `@acanthus/ccf-client` is one (TypeScript, no runtime dependencies):
 
 ```bash
-npm install @acanthus/client
+npm install @acanthus/ccf-client
 ```
 
 ```ts
-import { createCcfClient } from "@acanthus/client";
+import { createCcfClient } from "@acanthus/ccf-client";
 
 interface Product { id: number; name: string; price: number }
 
@@ -111,8 +111,8 @@ A page that does not use the decoder keeps working, because it gets JSON.
 
 ```bash
 cd dotnet
-dotnet run --project samples/Acanthus.SampleApi       # terminal 1: the API; Scalar UI at http://localhost:5000/scalar/v1
-dotnet run --project samples/Acanthus.SampleClient    # terminal 2: prints JSON and CCF sizes for the same endpoint
+dotnet run --project samples/Acanthus.Ccf.SampleApi       # terminal 1: the API; Scalar UI at http://localhost:5000/scalar/v1
+dotnet run --project samples/Acanthus.Ccf.SampleClient    # terminal 2: prints JSON and CCF sizes for the same endpoint
 ```
 
 ## How the JSON fallback works
@@ -154,11 +154,11 @@ CCF responses carry `Vary: Accept`, so caches that respect it keep the two versi
 
 | Package | What it is |
 | --- | --- |
-| [`Acanthus.AspNetCore`](dotnet/src/Acanthus.AspNetCore/README.md) | Server: negotiation, schema endpoint, JSON fallback, metrics |
-| [`Acanthus.Client`](dotnet/src/Acanthus.Client/README.md) | .NET client for `HttpClient` |
-| [`Acanthus.Scalar`](dotnet/src/Acanthus.Scalar/README.md) | Development tool: read CCF as JSON in Scalar |
-| [`Acanthus.Core`](dotnet/src/Acanthus.Core/README.md) | Encoder, decoder and schema model |
-| [`@acanthus/client`](js/packages/client/README.md), [`@acanthus/typegen`](js/packages/typegen/README.md) | TypeScript client and type generator |
+| [`Acanthus.Ccf.AspNetCore`](dotnet/src/Acanthus.Ccf.AspNetCore/README.md) | Server: negotiation, schema endpoint, JSON fallback, metrics |
+| [`Acanthus.Ccf.Client`](dotnet/src/Acanthus.Ccf.Client/README.md) | .NET client for `HttpClient` |
+| [`Acanthus.Ccf.Scalar`](dotnet/src/Acanthus.Ccf.Scalar/README.md) | Development tool: read CCF as JSON in Scalar |
+| [`Acanthus.Ccf.Core`](dotnet/src/Acanthus.Ccf.Core/README.md) | Encoder, decoder and schema model |
+| [`@acanthus/ccf-client`](js/packages/client/README.md), [`@acanthus/ccf-typegen`](js/packages/typegen/README.md) | TypeScript client and type generator |
 
 ## Documentation
 

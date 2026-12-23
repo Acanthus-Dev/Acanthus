@@ -10,13 +10,13 @@
 
 ## Packages
 
-All packages follow **SemVer 2.0**, and `Acanthus.Core`, `Acanthus.AspNetCore`, `Acanthus.Client`, `Acanthus.Scalar` (NuGet) and `@acanthus/client`, `@acanthus/typegen` (npm) are released together with one version number.
+All packages follow **SemVer 2.0**, and `Acanthus.Ccf.Core`, `Acanthus.Ccf.AspNetCore`, `Acanthus.Ccf.Client`, `Acanthus.Ccf.Scalar` (NuGet) and `@acanthus/ccf-client`, `@acanthus/ccf-typegen` (npm) are released together with one version number.
 
 - `0.x`: the public API may still change in minor releases; each release notes the changes. Wire compatibility is not affected: any `0.x` reader and writer interoperate on format version 1, feature `d`.
 - From `1.0.0`: breaking changes to the public API only in a major release; new features and options in minor releases; fixes in patch releases. `EnablePackageValidation` (NuGet) guards against accidental breaks once a baseline version exists.
 - A package supports every format feature it lists in its README; a reader never needs to be newer than the server unless the server uses a feature the client advertised, which the client controls.
 - Supported runtimes: .NET 10 (`net10.0`; net8.0 was dropped before the first release because it reaches end of support in November 2026); Node 20+ and current browsers. Dropping a runtime is a minor release in `0.x` and a major release afterwards.
-- `@acanthus/typegen` depends on the exact same `@acanthus/client` version.
+- `@acanthus/ccf-typegen` depends on the exact same `@acanthus/ccf-client` version.
 
 ## Releasing to nuget.org
 
@@ -42,7 +42,7 @@ npm publish --workspace packages/client --tag latest    # npm asks for an explic
 npm publish --workspace packages/typegen --tag latest
 ```
 
-npm may hold an upload as *staged* until a maintainer approves it with two-factor authentication, on npmjs.com or with `npm stage approve <stage-id>`. Until then a new package shows only an empty `0.0.0-stage` version. The release is done when `npm view @acanthus/client dist-tags` shows the new version as `latest`.
+npm may hold an upload as *staged* until a maintainer approves it with two-factor authentication, on npmjs.com or with `npm stage approve <stage-id>`. Until then a new package shows only an empty `0.0.0-stage` version. The release is done when `npm view @acanthus/ccf-client dist-tags` shows the new version as `latest`.
 
 Use `--tag next` for a pre-release once a stable version exists.
 

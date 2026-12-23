@@ -1,6 +1,6 @@
 {
-  "name": "@acanthus/client",
-  "version": "0.1.0-preview.2",
+  "name": "@acanthus/ccf-client",
+  "version": "0.1.0-preview.3",
   "description": "Acanthus: CCF (Corinthian Columnar Format) client for browsers and Node 20+",
   "type": "module",
   "license": "MIT",

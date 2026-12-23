@@ -40,7 +40,7 @@ jobs:
             echo "::error::Tag $GITHUB_REF_NAME is not a version tag such as v0.1.0 or v0.1.0-preview.1."; exit 1
           fi
           tag_prefix="${BASH_REMATCH[1]}"
-          project_prefix="$(dotnet msbuild src/Acanthus.Core -getProperty:VersionPrefix)"
+          project_prefix="$(dotnet msbuild src/Acanthus.Ccf.Core -getProperty:VersionPrefix)"
           if [[ "$tag_prefix" != "$project_prefix" ]]; then
             echo "::error::Tag version $tag_prefix does not match VersionPrefix $project_prefix."; exit 1
           fi
@@ -54,7 +54,7 @@ jobs:
         run: dotnet test -c Release --no-build
       - name: Pack
         run: |
-          for id in Acanthus.Core Acanthus.AspNetCore Acanthus.Client Acanthus.Scalar; do
+          for id in Acanthus.Ccf.Core Acanthus.Ccf.AspNetCore Acanthus.Ccf.Client Acanthus.Ccf.Scalar; do
             dotnet pack "src/$id" -c Release --no-build -p:Version="$VERSION" -o artifacts
             test -f "artifacts/$id.$VERSION.nupkg"
             test -f "artifacts/$id.$VERSION.snupkg"
