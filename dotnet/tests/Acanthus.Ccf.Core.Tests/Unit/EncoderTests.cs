@@ -317,11 +317,34 @@ public class EncoderTests
 
     public sealed class FloatRow { public float F { get; set; } }
 
+    public sealed class TwoStrings { public string? First { get; set; } public string? Second { get; set; } }
+
     [Fact]
     public void Lone_surrogates_fail_to_encode()
     {
-        Fails(Strings("ok", "bad\uD800"), SchemaOf<List<Str>>());
-        Fails(Strings("bad\uDC00"), SchemaOf<List<Str>>(), features: CcfFeatures.Dictionary);
+        var plain = Fails(Strings("ok", "bad\uD800"), SchemaOf<List<Str>>());
+        Assert.Contains("'s'", plain.Message);
+
+        var dict = Fails(Strings("bad\uDC00", "bad\uDC00", "bad\uDC00"), SchemaOf<List<Str>>(), features: CcfFeatures.Dictionary);
+        Assert.Contains("'s'", dict.Message);
+
+        var twoSchema = SchemaOf<List<TwoStrings>>();
+        var multiPlain = Fails(new List<TwoStrings> { new() { First = "ok", Second = "bad\uD800" } }, twoSchema);
+        Assert.Contains("'second'", multiPlain.Message);
+        Assert.DoesNotContain("'first'", multiPlain.Message);
+
+        var multiDict = Fails(
+            new List<TwoStrings>
+            {
+                new() { First = "ok", Second = "bad\uDC00" },
+                new() { First = "ok", Second = "bad\uDC00" },
+                new() { First = "ok", Second = "bad\uDC00" },
+            },
+            twoSchema,
+            features: CcfFeatures.Dictionary);
+        Assert.Contains("'second'", multiDict.Message);
+        Assert.DoesNotContain("'first'", multiDict.Message);
+
         Assert.NotEmpty(Encode(Strings("😀 😀"), SchemaOf<List<Str>>()).Bytes);
     }
 
@@ -354,9 +377,33 @@ public class EncoderTests
     {
         var limits = new CcfLimits { MaxStringBytes = 4 };
         Assert.NotEmpty(Encode(Strings("abcd"), SchemaOf<List<Str>>(), limits: limits).Bytes);
-        Fails(Strings("abcde"), SchemaOf<List<Str>>(), limits);
-        Fails(Strings("é€€"), SchemaOf<List<Str>>(), limits); // 7 bytes
-        Fails(Strings("aaaaa", "aaaaa", "aaaaa"), SchemaOf<List<Str>>(), limits, CcfFeatures.Dictionary); // dictionary entry too
+
+        var plain = Fails(Strings("abcde"), SchemaOf<List<Str>>(), limits);
+        Assert.Contains("'s'", plain.Message);
+
+        var utf8 = Fails(Strings("é€€"), SchemaOf<List<Str>>(), limits); // 7 bytes
+        Assert.Contains("'s'", utf8.Message);
+
+        var dict = Fails(Strings("aaaaa", "aaaaa", "aaaaa"), SchemaOf<List<Str>>(), limits, CcfFeatures.Dictionary); // dictionary entry too
+        Assert.Contains("'s'", dict.Message);
+
+        var twoSchema = SchemaOf<List<TwoStrings>>();
+        var multiPlain = Fails(new List<TwoStrings> { new() { First = "ok", Second = "abcde" } }, twoSchema, limits);
+        Assert.Contains("'second'", multiPlain.Message);
+        Assert.DoesNotContain("'first'", multiPlain.Message);
+
+        var multiDict = Fails(
+            new List<TwoStrings>
+            {
+                new() { First = "ok", Second = "aaaaa" },
+                new() { First = "ok", Second = "aaaaa" },
+                new() { First = "ok", Second = "aaaaa" },
+            },
+            twoSchema,
+            limits,
+            CcfFeatures.Dictionary);
+        Assert.Contains("'second'", multiDict.Message);
+        Assert.DoesNotContain("'first'", multiDict.Message);
     }
 
     [Fact]

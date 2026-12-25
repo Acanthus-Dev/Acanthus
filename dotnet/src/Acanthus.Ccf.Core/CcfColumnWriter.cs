@@ -231,6 +231,7 @@ internal sealed class CcfColumnWriter
     /// <summary>Writes a string column; returns the mode byte (0 plain, 1 dictionary).</summary>
     private byte WriteStrings(ColumnData col)
     {
+        var fieldName = col.Field.Name;
         var strings = col.Strings!;
         var p = col.PresentCount;
 
@@ -239,7 +240,7 @@ internal sealed class CcfColumnWriter
             _w.WriteUVarint((ulong)entries.Count);
             foreach (var e in entries)
             {
-                WriteString(e);
+                WriteString(e, fieldName);
             }
 
             var wide = entries.Count > 256;
@@ -269,7 +270,7 @@ internal sealed class CcfColumnWriter
         {
             if (col.IsPresent(i))
             {
-                _w.WriteUVarint((ulong)ByteCount(strings[i]!));
+                _w.WriteUVarint((ulong)ByteCount(strings[i]!, fieldName));
             }
         }
 
@@ -284,7 +285,7 @@ internal sealed class CcfColumnWriter
         return 0;
     }
 
-    private int ByteCount(string s)
+    private int ByteCount(string s, string fieldName)
     {
         int n;
         try
@@ -293,20 +294,20 @@ internal sealed class CcfColumnWriter
         }
         catch (EncoderFallbackException e)
         {
-            throw new CcfEncodeException("String is not valid Unicode (unpaired surrogate).", e);
+            throw new CcfEncodeException($"Field '{fieldName}': string is not valid Unicode (unpaired surrogate).", e);
         }
 
         if (n > _limits.MaxStringBytes)
         {
-            throw new CcfEncodeException($"String of {n} bytes exceeds the string limit.");
+            throw new CcfEncodeException($"Field '{fieldName}': string of {n} bytes exceeds the string limit.");
         }
 
         return n;
     }
 
-    private void WriteString(string s)
+    private void WriteString(string s, string fieldName)
     {
-        _w.WriteUVarint((ulong)ByteCount(s));
+        _w.WriteUVarint((ulong)ByteCount(s, fieldName));
         WriteStringBytes(s);
     }
 
