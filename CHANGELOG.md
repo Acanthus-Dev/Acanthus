@@ -2,6 +2,12 @@
 
 All packages share one version and follow [SemVer](docs/VERSIONING.md). While the version is `0.x`, the public API may change in minor releases; the wire format (version 1) will not.
 
+## Unreleased
+
+### Fixed
+- Encode errors about strings (unpaired surrogate, string limit) name the field at fault, so the server log shows which one made a response fall back to JSON. Thanks to [@Anilduz](https://github.com/Anilduz) ([#11](https://github.com/Acanthus-Dev/Ccf/pull/11)).
+- String and delta-overflow errors give the full path of fields inside objects and lists, for example `owner.name`, `items[].name` or `tags[]`.
+
 ## 0.1.0-preview.3 (2026-12-23)
 
 ### Changed (breaking)
