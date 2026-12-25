@@ -319,6 +319,75 @@ public class EncoderTests
 
     public sealed class TwoStrings { public string? First { get; set; } public string? Second { get; set; } }
 
+    public sealed class PathChild
+    {
+        public string? Name { get; set; }
+
+        public List<string>? Tags { get; set; }
+
+        [CcfDelta] public long Seq { get; set; }
+    }
+
+    public sealed class PathRow
+    {
+        public string? Name { get; set; }
+
+        public List<string>? Tags { get; set; }
+
+        public List<List<string>>? Grid { get; set; }
+
+        public PathChild? Owner { get; set; }
+
+        public List<PathChild>? Items { get; set; }
+    }
+
+    public static TheoryData<string> StringPaths => new() { "name", "tags[]", "grid[][]", "owner.name", "owner.tags[]", "items[].name", "items[].tags[]" };
+
+    /// <summary>A row with <paramref name="bad"/> only at <paramref name="path"/>; lists hold it three times so that dictionary mode applies.</summary>
+    private static PathRow RowWith(string path, string bad) => path switch
+    {
+        "name" => new() { Name = bad },
+        "tags[]" => new() { Tags = [bad, bad, bad] },
+        "grid[][]" => new() { Grid = [[bad, bad, bad]] },
+        "owner.name" => new() { Name = "ok", Owner = new() { Name = bad } },
+        "owner.tags[]" => new() { Tags = ["ok"], Owner = new() { Tags = [bad, bad, bad] } },
+        "items[].name" => new() { Name = "ok", Items = [new() { Name = bad }, new() { Name = bad }, new() { Name = bad }] },
+        "items[].tags[]" => new() { Tags = ["ok"], Items = [new() { Tags = [bad, bad, bad] }] },
+        _ => throw new ArgumentOutOfRangeException(nameof(path)),
+    };
+
+    [Theory]
+    [MemberData(nameof(StringPaths))]
+    public void String_errors_name_the_path_of_nested_fields_and_lists(string path)
+    {
+        var schema = SchemaOf<List<PathRow>>();
+        foreach (var features in new[] { CcfFeatures.None, CcfFeatures.Dictionary })
+        {
+            var e = Fails(new List<PathRow> { RowWith(path, "bad\uD800") }, schema, features: features);
+            Assert.StartsWith($"Field '{path}': ", e.Message);
+        }
+    }
+
+    [Theory]
+    [MemberData(nameof(StringPaths))]
+    public void String_limit_errors_name_the_path_of_nested_fields_and_lists(string path)
+    {
+        var schema = SchemaOf<List<PathRow>>();
+        var limits = new CcfLimits { MaxStringBytes = 4 };
+        foreach (var features in new[] { CcfFeatures.None, CcfFeatures.Dictionary })
+        {
+            var e = Fails(new List<PathRow> { RowWith(path, "too long") }, schema, limits, features);
+            Assert.StartsWith($"Field '{path}': ", e.Message);
+        }
+    }
+
+    [Fact]
+    public void Delta_errors_name_the_path_of_nested_fields()
+    {
+        var rows = new List<PathRow> { new() { Items = [new() { Seq = long.MinValue }, new() { Seq = long.MaxValue }] } };
+        Assert.Contains("'items[].seq'", Fails(rows, SchemaOf<List<PathRow>>()).Message);
+    }
+
     [Fact]
     public void Lone_surrogates_fail_to_encode()
     {

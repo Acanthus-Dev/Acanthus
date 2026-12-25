@@ -33,6 +33,36 @@ internal sealed class CcfColumnWriter
         }
     }
 
+    private void WriteChildren(ColumnData col)
+    {
+        foreach (var c in col.Children!)
+        {
+            c.Parent = col;
+            WriteColumn(c);
+        }
+    }
+
+    /// <summary>
+    /// The path of a column for an error message, in the style of the schema errors: <c>owner.name</c>, <c>items[].name</c>,
+    /// and <c>tags[]</c> for the element of a scalar list. Call it only when an error is raised.
+    /// </summary>
+    private static string PathOf(ColumnData col)
+    {
+        var name = col.Field.Name;
+        if (col.Parent is not { } parent)
+        {
+            return name;
+        }
+
+        var prefix = PathOf(parent);
+        if (parent.Field.Type == CcfType.List)
+        {
+            prefix += "[]";
+        }
+
+        return name == "$value" ? prefix : prefix + "." + name;
+    }
+
     private void WriteColumn(ColumnData col)
     {
         var field = col.Field;
@@ -88,7 +118,7 @@ internal sealed class CcfColumnWriter
                 mode = WriteStrings(col);
                 break;
             case CcfType.Object:
-                WriteTable(col.Children!);
+                WriteChildren(col);
                 break;
             case CcfType.List:
                 WriteList(col);
@@ -172,7 +202,7 @@ internal sealed class CcfColumnWriter
                 var diff = (Int128)v - previous;
                 if (diff < long.MinValue || diff > long.MaxValue)
                 {
-                    throw new CcfEncodeException($"Delta difference of field '{field.Name}' overflows int64.");
+                    throw new CcfEncodeException($"Delta difference of field '{PathOf(col)}' overflows int64.");
                 }
 
                 _w.WriteUVarint(CcfPrimitives.ZigZag((long)diff));
@@ -201,7 +231,7 @@ internal sealed class CcfColumnWriter
                 var diff = (Int128)v - previous;
                 if (diff < long.MinValue || diff > long.MaxValue)
                 {
-                    throw new CcfEncodeException($"Delta difference of field '{col.Field.Name}' overflows int64.");
+                    throw new CcfEncodeException($"Delta difference of field '{PathOf(col)}' overflows int64.");
                 }
 
                 _w.WriteUVarint(CcfPrimitives.ZigZag((long)diff));
@@ -225,13 +255,12 @@ internal sealed class CcfColumnWriter
         }
 
         _w.WriteUVarint((ulong)col.ChildRows);
-        WriteTable(col.Children!);
+        WriteChildren(col);
     }
 
     /// <summary>Writes a string column; returns the mode byte (0 plain, 1 dictionary).</summary>
     private byte WriteStrings(ColumnData col)
     {
-        var fieldName = col.Field.Name;
         var strings = col.Strings!;
         var p = col.PresentCount;
 
@@ -240,7 +269,7 @@ internal sealed class CcfColumnWriter
             _w.WriteUVarint((ulong)entries.Count);
             foreach (var e in entries)
             {
-                WriteString(e, fieldName);
+                WriteString(e, col);
             }
 
             var wide = entries.Count > 256;
@@ -270,7 +299,7 @@ internal sealed class CcfColumnWriter
         {
             if (col.IsPresent(i))
             {
-                _w.WriteUVarint((ulong)ByteCount(strings[i]!, fieldName));
+                _w.WriteUVarint((ulong)ByteCount(strings[i]!, col));
             }
         }
 
@@ -285,7 +314,7 @@ internal sealed class CcfColumnWriter
         return 0;
     }
 
-    private int ByteCount(string s, string fieldName)
+    private int ByteCount(string s, ColumnData col)
     {
         int n;
         try
@@ -294,20 +323,20 @@ internal sealed class CcfColumnWriter
         }
         catch (EncoderFallbackException e)
         {
-            throw new CcfEncodeException($"Field '{fieldName}': string is not valid Unicode (unpaired surrogate).", e);
+            throw new CcfEncodeException($"Field '{PathOf(col)}': string is not valid Unicode (unpaired surrogate).", e);
         }
 
         if (n > _limits.MaxStringBytes)
         {
-            throw new CcfEncodeException($"Field '{fieldName}': string of {n} bytes exceeds the string limit.");
+            throw new CcfEncodeException($"Field '{PathOf(col)}': string of {n} bytes exceeds the string limit.");
         }
 
         return n;
     }
 
-    private void WriteString(string s, string fieldName)
+    private void WriteString(string s, ColumnData col)
     {
-        _w.WriteUVarint((ulong)ByteCount(s, fieldName));
+        _w.WriteUVarint((ulong)ByteCount(s, col));
         WriteStringBytes(s);
     }
 

@@ -38,6 +38,9 @@ internal sealed class ColumnData
     /// <summary>Child table columns (object and list fields).</summary>
     public ColumnData[]? Children { get; set; }
 
+    /// <summary>The object or list column that holds this one; null in the root table. Set by the writer, for error messages.</summary>
+    public ColumnData? Parent { get; set; }
+
     /// <summary>Rows in the child table.</summary>
     public int ChildRows { get; set; }
 
